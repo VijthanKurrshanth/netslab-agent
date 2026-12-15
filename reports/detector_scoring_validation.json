@@ -1,0 +1,206 @@
+{
+  "full_validation": {
+    "n": 56041,
+    "accuracy": 0.8975928338180975,
+    "macro_f1": 0.8427130686727634,
+    "false_positive_rate_benign_as_attack": 0.07517868745938922,
+    "per_class": {
+      "benign": {
+        "precision": 0.7958955432533691,
+        "recall": 0.9248213125406108,
+        "f1-score": 0.8555285065969405,
+        "support": 15390.0
+      },
+      "bruteforce": {
+        "precision": 0.8854985844605222,
+        "recall": 0.6126224156692056,
+        "f1-score": 0.7242089014664266,
+        "support": 4595.0
+      },
+      "ddos": {
+        "precision": 0.9492697687343687,
+        "recall": 0.9396375194840918,
+        "f1-score": 0.9444290848769699,
+        "support": 32719.0
+      },
+      "probe": {
+        "precision": 0.9683641975308642,
+        "recall": 0.7521726101288583,
+        "f1-score": 0.8466857817507168,
+        "support": 3337.0
+      },
+      "accuracy": 0.8975928338180975,
+      "macro avg": {
+        "precision": 0.899757023494781,
+        "recall": 0.8073134644556916,
+        "f1-score": 0.8427130686727634,
+        "support": 56041.0
+      },
+      "weighted avg": {
+        "precision": 0.9030582483654066,
+        "recall": 0.8975928338180975,
+        "f1-score": 0.8961383505033254,
+        "support": 56041.0
+      }
+    },
+    "confusion_labels": [
+      "benign",
+      "bruteforce",
+      "ddos",
+      "probe"
+    ],
+    "confusion_matrix": [
+      [
+        14233,
+        69,
+        1084,
+        4
+      ],
+      [
+        1433,
+        2815,
+        320,
+        27
+      ],
+      [
+        1647,
+        277,
+        30744,
+        51
+      ],
+      [
+        570,
+        18,
+        239,
+        2510
+      ]
+    ]
+  },
+  "challenge20": {
+    "n": 20,
+    "detector_correct": 12,
+    "note": "Accuracy here is fixed at 12/20 by construction; not an estimate of natural performance.",
+    "per_case": [
+      {
+        "case_id": "case_0128719",
+        "true_class": "ddos",
+        "detector_class": "ddos",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0138437",
+        "true_class": "ddos",
+        "detector_class": "ddos",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0258202",
+        "true_class": "ddos",
+        "detector_class": "ddos",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0360030",
+        "true_class": "ddos",
+        "detector_class": "benign",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0383979",
+        "true_class": "ddos",
+        "detector_class": "benign",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0424926",
+        "true_class": "bruteforce",
+        "detector_class": "bruteforce",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0432328",
+        "true_class": "bruteforce",
+        "detector_class": "bruteforce",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0432447",
+        "true_class": "bruteforce",
+        "detector_class": "bruteforce",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0440868",
+        "true_class": "bruteforce",
+        "detector_class": "benign",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0446753",
+        "true_class": "bruteforce",
+        "detector_class": "ddos",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0484828",
+        "true_class": "probe",
+        "detector_class": "benign",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0526185",
+        "true_class": "probe",
+        "detector_class": "probe",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0611148",
+        "true_class": "probe",
+        "detector_class": "benign",
+        "group": "error"
+      },
+      {
+        "case_id": "case_0622239",
+        "true_class": "probe",
+        "detector_class": "probe",
+        "group": "control"
+      },
+      {
+        "case_id": "case_0627756",
+        "true_class": "probe",
+        "detector_class": "probe",
+        "group": "control"
+      },
+      {
+        "case_id": "case_1569055",
+        "true_class": "benign",
+        "detector_class": "ddos",
+        "group": "error"
+      },
+      {
+        "case_id": "case_1588752",
+        "true_class": "benign",
+        "detector_class": "ddos",
+        "group": "error"
+      },
+      {
+        "case_id": "case_1589851",
+        "true_class": "benign",
+        "detector_class": "benign",
+        "group": "control"
+      },
+      {
+        "case_id": "case_1661822",
+        "true_class": "benign",
+        "detector_class": "benign",
+        "group": "control"
+      },
+      {
+        "case_id": "case_1716359",
+        "true_class": "benign",
+        "detector_class": "benign",
+        "group": "control"
+      }
+    ]
+  }
+}
