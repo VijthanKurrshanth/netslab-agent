@@ -59,7 +59,7 @@ def validate_citations(assessment, evidence_ids):
 
 toolbox = Toolbox()
 run_id = uuid.uuid4().hex[:12]
-trace_path = Path(f"investigation_step2_{run_id}.jsonl")
+trace_path = Path(f"traces/archive/step1_2_smoke/investigation_step2_{run_id}.jsonl")
 
 with trace_path.open("x", encoding="utf-8") as trace:
     write_event(trace, {

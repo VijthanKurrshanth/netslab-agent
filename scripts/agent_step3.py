@@ -162,7 +162,9 @@ DISPATCH = {
 
 client = ollama.Client()
 run_id = uuid.uuid4().hex[:12]
-trace_path = Path(f"agent_step3_{run_id}.jsonl")
+TRACE_DIR = Path("traces/dev")
+TRACE_DIR.mkdir(parents=True, exist_ok=True)
+trace_path = TRACE_DIR / f"agent_step3_{run_id}.jsonl"
 run_start = time.perf_counter()
 
 messages = [

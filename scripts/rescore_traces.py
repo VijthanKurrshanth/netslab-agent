@@ -4,7 +4,7 @@ from pathlib import Path
 REQUIRED = {"detect_intrusion", "inspect_traffic",
             "explain_prediction", "retrieve_security_knowledge"}
 
-for path in sorted(Path(".").glob("agent_step3_*.jsonl")):
+for path in sorted(Path("traces/dev").glob("agent_step3_*.jsonl")):
     events = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
     ok_tools = {e["tool"] for e in events
                 if e.get("stage") == "tool_call" and e.get("status") == "success"}

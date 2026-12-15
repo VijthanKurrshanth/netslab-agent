@@ -16,7 +16,7 @@ print("columns:", list(tb.cases.columns))
 assert "attack_category" not in tb.cases.columns
 
 # 3. Every manifest ID resolves exactly once in the test split.
-manifest = json.load(open("test_cases_20_seed42.json"))
+manifest = json.load(open("manifests/test_random20_seed42.json"))
 tt = Toolbox(split="test")
 print("test cases loaded:", len(tt.cases))
 for cid in manifest["case_ids"]:

@@ -3,7 +3,7 @@ from collections import Counter
 
 import pandas as pd
 
-manifest = json.load(open("test_cases_20_seed42.json"))
+manifest = json.load(open("manifests/test_random20_seed42.json"))
 ids = set(manifest["case_ids"])
 
 labels = pd.read_parquet(

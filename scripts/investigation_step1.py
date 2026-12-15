@@ -157,7 +157,7 @@ def inspect_traffic(case_id):
 
 
 run_id = uuid.uuid4().hex[:12]
-trace_path = Path(f"investigation_step1_{run_id}.jsonl")
+trace_path = Path(f"traces/archive/step1_2_smoke/investigation_step1_{run_id}.jsonl")
 
 
 def write_event(handle, event):
