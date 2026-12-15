@@ -1,0 +1,48 @@
+Contexts: (case, split, model)
+  ('case_0000002', 'validation', 'qwen3:4b')
+
+seed	mode	complete	passed	query	knowledge_cited	background	top_match	requests	success	deferred	other_errors	followups	defer_followups	answer_followups	nudges	prompt_tok	output_tok	wall_s	bad_lines	stop	trace
+1	guard	Y	N	Y	N	NA	Y	3	4	1	0	1	1	0	0	6170	7595	117.242	0	model_answered	agent_step3_ac4a7195b31d.jsonl
+1	no_guard	Y	Y	Y	Y	Y	Y	3	4	1	0	1	1	0	0	6041	5726	89.36	0	model_answered	agent_step3_002d71c0f82d.jsonl
+2	guard	Y	N	Y	N	NA	Y	3	4	1	0	1	1	0	0	6174	7071	109.134	0	model_answered	agent_step3_8fc84a91fb17.jsonl
+2	no_guard	Y	Y	Y	Y	Y	Y	3	4	1	0	1	1	0	0	6136	7936	123.204	0	model_answered	agent_step3_49a64384914e.jsonl
+3	guard	Y	N	Y	N	NA	Y	3	4	1	0	1	1	0	0	6350	7144	110.721	0	model_answered	agent_step3_19363964a987.jsonl
+3	no_guard	Y	Y	Y	Y	Y	Y	3	4	1	0	1	1	0	0	6162	8343	130.309	0	model_answered	agent_step3_f5142f6bfa6f.jsonl
+4	guard	Y	Y	Y	Y	Y	Y	4	4	1	0	2	1	1	0	9409	12201	193.171	0	model_answered	agent_step3_0963f34e6086.jsonl
+4	no_guard	Y	Y	Y	Y	Y	Y	4	4	1	0	2	1	1	0	8378	11378	178.958	0	model_answered	agent_step3_6f5ad2f5baca.jsonl
+
+Runs per (case, split, model, seed, mode):
+('case_0000002', 'validation', 'qwen3:4b', 1, 'guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 1, 'no_guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 2, 'guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 2, 'no_guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 3, 'guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 3, 'no_guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 4, 'guard'): 1 runs
+('case_0000002', 'validation', 'qwen3:4b', 4, 'no_guard'): 1 runs
+
+Expected coverage per context: 1 run(s) per seed/mode
+('case_0000002', 'validation', 'qwen3:4b') seed=1 mode=no_guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=1 mode=guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=2 mode=no_guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=2 mode=guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=3 mode=no_guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=3 mode=guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=4 mode=no_guard: 1/1 [OK]
+('case_0000002', 'validation', 'qwen3:4b') seed=4 mode=guard: 1/1 [OK]
+
+Outcome spread per (case, split, model, seed, mode):
+('case_0000002', 'validation', 'qwen3:4b', 1, 'guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=7595/7595, wall_s min/max=117.242/117.242
+('case_0000002', 'validation', 'qwen3:4b', 1, 'no_guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=5726/5726, wall_s min/max=89.36/89.36
+('case_0000002', 'validation', 'qwen3:4b', 2, 'guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=7071/7071, wall_s min/max=109.134/109.134
+('case_0000002', 'validation', 'qwen3:4b', 2, 'no_guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=7936/7936, wall_s min/max=123.204/123.204
+('case_0000002', 'validation', 'qwen3:4b', 3, 'guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=7144/7144, wall_s min/max=110.721/110.721
+('case_0000002', 'validation', 'qwen3:4b', 3, 'no_guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=8343/8343, wall_s min/max=130.309/130.309
+('case_0000002', 'validation', 'qwen3:4b', 4, 'guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=12201/12201, wall_s min/max=193.171/193.171
+('case_0000002', 'validation', 'qwen3:4b', 4, 'no_guard'): runs=1, distinct outcomes=1, incomplete=0, output_tok min/max=11378/11378, wall_s min/max=178.958/178.958
+
+Structural passes / all recorded runs, including incomplete:
+no_guard: 4/4 passed; 0 incomplete
+guard: 1/4 passed; 0 incomplete
+
+Y=yes, N=no, NA=not logged/not available. Structural passes do not establish factual support.

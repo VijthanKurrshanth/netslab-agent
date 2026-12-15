@@ -18,6 +18,7 @@ MAX_REQUESTS = 8
 MAX_TOOL_CALLS = 8
 GUARD = len(sys.argv) > 2 and sys.argv[2] == "guard"
 MAX_NUDGES = 1
+MAX_FOLLOW_UPS = 2
 NUDGE = (
     "You have not called any tools yet, so you have no evidence. "
     "Call detect_intrusion, inspect_traffic and explain_prediction now."
@@ -49,8 +50,7 @@ Rules:
 - The first finding must state the detector's predicted class and cite the
   evidence_id of the detect_intrusion result.
 - A finding that cites retrieved knowledge must begin with "Background:" and
-  must not claim the case matches it. State in limitations that a single
-  flow cannot show a volumetric attack.
+  must not claim the case matches it.
 
 When you have finished investigating, reply with ONLY a JSON object:
 {"predicted_class": "<class from the detector>",
@@ -166,12 +166,16 @@ def check_answer(answer, evidence, detector_class, tools_used, knowledge_calls):
         for c in knowledge_calls
     )
     knowledge_ids = {c["evidence_id"] for c in knowledge_calls}
-    checks["knowledge_findings_labelled_background"] = bool(
-        well_formed and all(
-            f["claim"].startswith("Background:")
-            for f in findings
-            if knowledge_ids & {str(i) for i in f["evidence_ids"]}
-        )
+    knowledge_citing = [
+        f for f in (findings or [])
+        if knowledge_ids & {str(i) for i in f["evidence_ids"]}
+    ] if well_formed else []
+    checks["knowledge_findings_labelled_background"] = (
+        all(f["claim"].startswith("Background:") for f in knowledge_citing)
+        if knowledge_citing else None
+    )
+    checks["knowledge_cited"] = any(
+        c.get("evidence_id") in cited for c in knowledge_calls
     )
     checks["top_passage_matches_detector_class"] = any(
         c["classes"][:1] == [detector_class] for c in knowledge_calls
@@ -180,7 +184,9 @@ def check_answer(answer, evidence, detector_class, tools_used, knowledge_calls):
         checks["json_parsed"], checks["schema_ok"],
         checks["every_finding_cited"], checks["all_citations_resolve"],
         checks["class_matches_detector"], checks["tool_requirement_met"],
-        checks["detector_cited"],
+        checks["detector_cited"], checks["knowledge_cited"],
+        checks["knowledge_findings_labelled_background"] is True,
+        checks["knowledge_query_as_instructed"],
     ])
     return checks
 
@@ -267,6 +273,22 @@ with trace_path.open("x", encoding="utf-8") as trace:
                 })
                 messages.append({"role": "user", "content": NUDGE})
                 continue
+            if ("retrieve_security_knowledge" not in tools_used
+                    and detector_class is not None
+                    and follow_ups < MAX_FOLLOW_UPS):
+                follow_ups += 1
+                write_event(trace, {
+                    "stage": "retrieval_follow_up_before_answer",
+                    "run_id": run_id,
+                    "request_number": request_number,
+                })
+                messages.append({"role": "user", "content": (
+                    "You have not retrieved security knowledge. The detector "
+                    f"predicted '{detector_class}'. Call "
+                    "retrieve_security_knowledge now with exactly this query: "
+                    f"{KNOWLEDGE_QUERY.get(detector_class, detector_class)!r}"
+                )})
+                continue
             final_content = message.content
             stop_reason = "model_answered"
             break
@@ -289,9 +311,10 @@ with trace_path.open("x", encoding="utf-8") as trace:
                         and "detect_intrusion" in batch_names):
                     deferred_this_batch = True
                     raise RuntimeError(
-                        "Not executed: this tool depends on the detector "
-                        "result. Request it again in a later turn, with a "
-                        "query that names the predicted class."
+                        "Not executed: retrieve_security_knowledge was "
+                        "requested in the same turn as detect_intrusion, so "
+                        "the detector result was not available yet. Call it "
+                        "again in a later turn."
                     )
                 tool_call_count += 1
                 result = DISPATCH[name](**args)
@@ -323,8 +346,9 @@ with trace_path.open("x", encoding="utf-8") as trace:
                              "content": json.dumps(tool_content)})
 
         if (deferred_this_batch
+                and detector_class is not None
                 and "retrieve_security_knowledge" not in tools_used
-                and follow_ups < 1):
+                and follow_ups < MAX_FOLLOW_UPS):
             follow_ups += 1
             write_event(trace, {
                 "stage": "deferred_tool_follow_up", "run_id": run_id,
