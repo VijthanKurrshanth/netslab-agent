@@ -1,0 +1,26 @@
+[
+    {
+        "passage_id": "K01",
+        "class_tag": "ddos",
+        "source_title": "What is a DDoS attack? | Cloudflare",
+        "source_url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/",
+        "accessed": "2026-12-15",
+        "excerpt": "Protocol attacks cause a service disruption by over-consuming server resources and/or the resources of network equipment"
+    },
+    {
+        "passage_id": "K02",
+        "class_tag": "ddos",
+        "source_title": "What is a DDoS attack? | Microsoft Security",
+        "source_url": "https://www.microsoft.com/en-us/security/business/security-101/what-is-a-ddos-attack",
+        "accessed": "2026-12-15",
+        "excerpt": "Warning signs include unexpected traffic spikes, slow performance, and websites or services becoming unavailable."
+    },
+    {
+        "passage_id": "K03",
+        "class_tag": "probe",
+        "source_title": "Network Service Discovery | MITRE ATT&CK T1046",
+        "source_url": "https://attack.mitre.org/techniques/T1046/",
+        "accessed": "2026-12-15",
+        "excerpt": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation."
+    }
+]

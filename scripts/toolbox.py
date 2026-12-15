@@ -18,27 +18,14 @@ SPLIT_PATHS = {
 }
 REFERENCE_FEATURES = ["duration", "src_bytes", "dst_bytes"]
 
-# Two-passage prototype collection. We will expand it later.
-PASSAGES = [
-    {
-        "passage_id": "K01",
-        "source_title": "What is a DDoS attack? | Cloudflare",
-        "source_url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/",
-        "excerpt": (
-            "Protocol attacks cause a service disruption by over-consuming "
-            "server resources and/or the resources of network equipment"
-        ),
-    },
-    {
-        "passage_id": "K02",
-        "source_title": "What is a DDoS attack? | Microsoft Security",
-        "source_url": "https://www.microsoft.com/en-us/security/business/security-101/what-is-a-ddos-attack",
-        "excerpt": (
-            "Warning signs include unexpected traffic spikes, slow "
-            "performance, and websites or services becoming unavailable."
-        ),
-    },
-]
+# Load the source collection as data rather than hard-coding it.
+PASSAGES_PATH = Path("knowledge/passages.json")
+
+with PASSAGES_PATH.open(encoding="utf-8") as file:
+    PASSAGES = json.load(file)
+
+if not isinstance(PASSAGES, list) or not PASSAGES:
+    raise ValueError(f"{PASSAGES_PATH} must contain a non-empty JSON list.")
 
 
 def json_scalar(value):
