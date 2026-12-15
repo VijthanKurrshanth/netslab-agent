@@ -26,6 +26,12 @@ REQUIRED_TOOLS = {
     "detect_intrusion", "inspect_traffic",
     "explain_prediction", "retrieve_security_knowledge",
 }
+KNOWLEDGE_QUERY = {
+    "ddos": "protocol attacks service disruption",
+    "probe": "network service discovery",
+    "bruteforce": "brute force password guessing",
+    "benign": "normal HTTP communication request and response",
+}
 
 SYSTEM_PROMPT = """You are a network-security analyst assistant.
 Investigate the case using the provided tools.
@@ -37,8 +43,14 @@ Rules:
 - SHAP contributions explain the model's score, not the cause of an attack.
 - A categorical feature marked "absent" was not observed in this case.
 - Retrieved knowledge is general background, not an observation of this case.
+- Retrieved knowledge may describe other attack types. Cite a passage only
+  if it concerns the detector's predicted class. A passage is background,
+  never proof that this case matches the description.
 - The first finding must state the detector's predicted class and cite the
   evidence_id of the detect_intrusion result.
+- A finding that cites retrieved knowledge must begin with "Background:" and
+  must not claim the case matches it. State in limitations that a single
+  flow cannot show a volumetric attack.
 
 When you have finished investigating, reply with ONLY a JSON object:
 {"predicted_class": "<class from the detector>",
@@ -46,11 +58,18 @@ When you have finished investigating, reply with ONLY a JSON object:
                "evidence_ids": ["<evidence_id>", ...]}],
  "limitations": "<what this assessment cannot establish>"}"""
 
+SYSTEM_PROMPT += (
+    "\n\nKnowledge query rule: after detect_intrusion returns, call "
+    "retrieve_security_knowledge with EXACTLY the query for the "
+    "predicted class:\n"
+    + "\n".join(f'- {c}: "{q}"' for c, q in KNOWLEDGE_QUERY.items())
+)
+
 USER_PROMPT = (
     f"Investigate {CASE_ID}. Call detect_intrusion, inspect_traffic and "
     "explain_prediction for this case. Then call "
-    "retrieve_security_knowledge with a short query about the predicted "
-    "class. Then give your JSON assessment."
+    "retrieve_security_knowledge using the query rule. "
+    "Then give your JSON assessment."
 )
 
 
@@ -77,7 +96,7 @@ TOOL_SCHEMAS = [
            "for a case.", CASE_PARAM, ["case_id"]),
     schema("retrieve_security_knowledge",
            "Retrieve general security-knowledge passages. Use after "
-	   "detect_intrusion, with a short query naming the predicted class.",
+	   "detect_intrusion, with the query given in the instructions.",
            {"query": {"type": "string",
                       "description": "Short search query"}}, ["query"]),
 ]
@@ -109,7 +128,7 @@ def parse_answer(content):
         return None
 
 
-def check_answer(answer, evidence, detector_class, tools_used):
+def check_answer(answer, evidence, detector_class, tools_used, knowledge_calls):
     """Mechanical checks only. They do not prove claims are TRUE."""
     checks = {"json_parsed": isinstance(answer, dict)}
     findings = answer.get("findings") if checks["json_parsed"] else None
@@ -140,8 +159,23 @@ def check_answer(answer, evidence, detector_class, tools_used):
         checks["json_parsed"]
         and answer.get("predicted_class") == detector_class
     )
-    others = tools_used - {"detect_intrusion"}
     checks["tool_requirement_met"] = REQUIRED_TOOLS <= tools_used
+    checks["knowledge_query_as_instructed"] = any(
+        c.get("tool") == "retrieve_security_knowledge"
+        and c.get("query") == KNOWLEDGE_QUERY.get(detector_class)
+        for c in knowledge_calls
+    )
+    knowledge_ids = {c["evidence_id"] for c in knowledge_calls}
+    checks["knowledge_findings_labelled_background"] = bool(
+        well_formed and all(
+            f["claim"].startswith("Background:")
+            for f in findings
+            if knowledge_ids & {str(i) for i in f["evidence_ids"]}
+        )
+    )
+    checks["top_passage_matches_detector_class"] = any(
+        c["classes"][:1] == [detector_class] for c in knowledge_calls
+    )
     checks["passed"] = all([
         checks["json_parsed"], checks["schema_ok"],
         checks["every_finding_cited"], checks["all_citations_resolve"],
@@ -173,6 +207,7 @@ messages = [
 ]
 evidence = {}            # evidence_id -> tool name
 tools_used = set()
+knowledge_calls = []
 detector_class = None
 tool_call_count = 0
 nudges = 0
@@ -263,6 +298,13 @@ with trace_path.open("x", encoding="utf-8") as trace:
                 evidence_id = f"ev_{uuid.uuid4().hex[:8]}"
                 evidence[evidence_id] = name
                 tools_used.add(name)
+                if name == "retrieve_security_knowledge":
+                    knowledge_calls.append({
+                        "tool": name,
+                        "query": args.get("query"),
+                        "evidence_id": evidence_id,
+                        "classes": [p["class_tag"] for p in result["passages"]],
+                    })
                 if name == "detect_intrusion" and detector_class is None:
                     detector_class = result["predicted_class"]
                 event.update(status="success", evidence_id=evidence_id,
@@ -290,12 +332,12 @@ with trace_path.open("x", encoding="utf-8") as trace:
             })
             messages.append({"role": "user", "content": (
                 "retrieve_security_knowledge was not run. The detector "
-                f"predicted '{detector_class}'. Call it now with a short "
-                "query naming that class."
+                f"predicted '{detector_class}'. Call it now with exactly "
+                f"this query: {KNOWLEDGE_QUERY.get(detector_class, detector_class)!r}"
             )})
 
     answer = parse_answer(final_content) if final_content else None
-    checks = check_answer(answer, evidence, detector_class, tools_used)
+    checks = check_answer(answer, evidence, detector_class, tools_used, knowledge_calls)
     write_event(trace, {
         "stage": "run_end", "run_id": run_id, "timestamp": utc_now(),
         "stop_reason": stop_reason,
