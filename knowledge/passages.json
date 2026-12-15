@@ -22,5 +22,21 @@
         "source_url": "https://attack.mitre.org/techniques/T1046/",
         "accessed": "2026-12-15",
         "excerpt": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation."
+    },
+    {
+        "passage_id": "K04",
+        "class_tag": "bruteforce",
+        "source_title": "Brute Force | MITRE ATT&CK T1110",
+        "source_url": "https://attack.mitre.org/techniques/T1110/",
+        "accessed": "2026-12-15",
+        "excerpt": "Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism."
+    },
+    {
+        "passage_id": "K05",
+        "class_tag": "benign",
+        "source_title": "From Normal to Malicious: Understanding Network Traffic with Wireshark",
+        "source_url": "https://medium.com/@mrseranyane/from-normal-to-malicious-understanding-network-traffic-with-wireshark-32f4b7376f27",
+        "accessed": "2026-12-15",
+        "excerpt": "Source and destination ports are consistent with standard HTTP communication, and there is no indication of abnormal repetition or malformed requests."
     }
 ]

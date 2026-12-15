@@ -1,0 +1,7 @@
+HTTP Traffic Analysis (Normal Behaviour)
+
+This screenshot displays normal HTTP traffic filtered using the HTTP display filter. HTTP traffic is commonly generated during web browsing and application communication.
+
+The packets shown follow expected request-and-response patterns between the client and web servers. Source and destination ports are consistent with standard HTTP communication, and there is no indication of abnormal repetition or malformed requests.
+
+Analysing normal HTTP behavior helps build familiarity with how legitimate web traffic flows, which is essential for identifying suspicious activity such as malicious downloads or exploit attempts.
