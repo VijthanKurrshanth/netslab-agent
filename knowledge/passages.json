@@ -38,5 +38,13 @@
         "source_url": "https://medium.com/@mrseranyane/from-normal-to-malicious-understanding-network-traffic-with-wireshark-32f4b7376f27",
         "accessed": "2026-12-15",
         "excerpt": "Source and destination ports are consistent with standard HTTP communication, and there is no indication of abnormal repetition or malformed requests."
+    },
+    {
+        "passage_id": "K06",
+        "class_tag": "bruteforce",
+        "source_title": "Brute Force: Password Guessing | MITRE ATT&CK T1110.001",
+        "source_url": "https://attack.mitre.org/techniques/T1110/001/",
+        "accessed": "2026-12-15",
+        "excerpt": "Guessing passwords can be a risky option because it could cause numerous authentication failures and account lockouts, depending on the organization's login failure policies."
     }
 ]
