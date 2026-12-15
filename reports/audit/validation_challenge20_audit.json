@@ -1,0 +1,129 @@
+{
+  "rule": "docs/manifest_rule.md",
+  "seed": 42,
+  "pandas_version": "3.1.2",
+  "validation_sha256": "73b743ed770a0d3a4d1263772b11e157246349b2c3a6e56c96191c05a71da06c",
+  "detector_sha256": "236f94fb731645afd1063dab76b1b3d1d5656469450f9eb919c59b9c23d5510d",
+  "cases": [
+    {
+      "case_id": "case_0128719",
+      "true_class": "ddos",
+      "detector_class": "ddos",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0138437",
+      "true_class": "ddos",
+      "detector_class": "ddos",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0258202",
+      "true_class": "ddos",
+      "detector_class": "ddos",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0360030",
+      "true_class": "ddos",
+      "detector_class": "benign",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0383979",
+      "true_class": "ddos",
+      "detector_class": "benign",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0424926",
+      "true_class": "bruteforce",
+      "detector_class": "bruteforce",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0432328",
+      "true_class": "bruteforce",
+      "detector_class": "bruteforce",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0432447",
+      "true_class": "bruteforce",
+      "detector_class": "bruteforce",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0440868",
+      "true_class": "bruteforce",
+      "detector_class": "benign",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0446753",
+      "true_class": "bruteforce",
+      "detector_class": "ddos",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0484828",
+      "true_class": "probe",
+      "detector_class": "benign",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0526185",
+      "true_class": "probe",
+      "detector_class": "probe",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0611148",
+      "true_class": "probe",
+      "detector_class": "benign",
+      "group": "error"
+    },
+    {
+      "case_id": "case_0622239",
+      "true_class": "probe",
+      "detector_class": "probe",
+      "group": "control"
+    },
+    {
+      "case_id": "case_0627756",
+      "true_class": "probe",
+      "detector_class": "probe",
+      "group": "control"
+    },
+    {
+      "case_id": "case_1569055",
+      "true_class": "benign",
+      "detector_class": "ddos",
+      "group": "error"
+    },
+    {
+      "case_id": "case_1588752",
+      "true_class": "benign",
+      "detector_class": "ddos",
+      "group": "error"
+    },
+    {
+      "case_id": "case_1589851",
+      "true_class": "benign",
+      "detector_class": "benign",
+      "group": "control"
+    },
+    {
+      "case_id": "case_1661822",
+      "true_class": "benign",
+      "detector_class": "benign",
+      "group": "control"
+    },
+    {
+      "case_id": "case_1716359",
+      "true_class": "benign",
+      "detector_class": "benign",
+      "group": "control"
+    }
+  ]
+}
