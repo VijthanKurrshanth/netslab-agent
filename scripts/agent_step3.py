@@ -141,10 +141,7 @@ def check_answer(answer, evidence, detector_class, tools_used):
         and answer.get("predicted_class") == detector_class
     )
     others = tools_used - {"detect_intrusion"}
-    checks["tool_requirement_met"] = (
-        "detect_intrusion" in tools_used and len(others) >= 2
-    )
-    checks["all_four_tools_used"] = REQUIRED_TOOLS <= tools_used  # informational
+    checks["tool_requirement_met"] = REQUIRED_TOOLS <= tools_used
     checks["passed"] = all([
         checks["json_parsed"], checks["schema_ok"],
         checks["every_finding_cited"], checks["all_citations_resolve"],

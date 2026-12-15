@@ -1,0 +1,138 @@
+{
+  "evaluation_split": "validation",
+  "model_file": "models/detector_rf.joblib",
+  "target": "attack_category",
+  "feature_names": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "missed_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "http_trans_depth",
+    "files_total_bytes",
+    "is_GET_mthd",
+    "http_status_error",
+    "is_file_transfered",
+    "proto",
+    "service",
+    "conn_state",
+    "history"
+  ],
+  "class_order_for_confusion_matrix": [
+    "benign",
+    "ddos",
+    "probe",
+    "bruteforce"
+  ],
+  "train_records": 168219,
+  "validation_records": 56041,
+  "metrics": {
+    "accuracy": 0.8975928338180975,
+    "macro_precision": 0.8997570234947811,
+    "macro_recall": 0.8073134644556916,
+    "macro_f1": 0.8427130686727635
+  },
+  "classification_report": {
+    "benign": {
+      "precision": 0.7958955432533691,
+      "recall": 0.9248213125406108,
+      "f1-score": 0.8555285065969405,
+      "support": 15390.0
+    },
+    "ddos": {
+      "precision": 0.9492697687343687,
+      "recall": 0.9396375194840918,
+      "f1-score": 0.9444290848769699,
+      "support": 32719.0
+    },
+    "probe": {
+      "precision": 0.9683641975308642,
+      "recall": 0.7521726101288583,
+      "f1-score": 0.8466857817507168,
+      "support": 3337.0
+    },
+    "bruteforce": {
+      "precision": 0.8854985844605222,
+      "recall": 0.6126224156692056,
+      "f1-score": 0.7242089014664266,
+      "support": 4595.0
+    },
+    "accuracy": 0.8975928338180975,
+    "macro avg": {
+      "precision": 0.8997570234947811,
+      "recall": 0.8073134644556916,
+      "f1-score": 0.8427130686727635,
+      "support": 56041.0
+    },
+    "weighted avg": {
+      "precision": 0.9030582483654066,
+      "recall": 0.8975928338180975,
+      "f1-score": 0.8961383505033256,
+      "support": 56041.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      14233,
+      1084,
+      4,
+      69
+    ],
+    [
+      1647,
+      30744,
+      51,
+      277
+    ],
+    [
+      570,
+      239,
+      2510,
+      18
+    ],
+    [
+      1433,
+      320,
+      27,
+      2815
+    ]
+  ],
+  "training_seconds": 6.650416126999971,
+  "validation_prediction_seconds": 0.12385661600001185,
+  "python_version": "3.12.16",
+  "pandas_version": "3.1.2",
+  "numpy_version": "2.5.5",
+  "scikit_learn_version": "1.10.0",
+  "joblib_version": "1.6.0",
+  "model_parameters": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 18,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 80,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "limitations": [
+    "Validation is on deduplicated feature-label combinations.",
+    "Capture/session independence is not established.",
+    "Excluded attack categories have not been evaluated.",
+    "Model class scores are not automatically calibrated probabilities."
+  ]
+}
