@@ -1,0 +1,45 @@
+{
+  "manifest": "manifests/validation_challenge20_seed42.json",
+  "split": "validation",
+  "seed": 42,
+  "mode": "guard",
+  "model": "qwen3:4b",
+  "attempted": 2,
+  "manifest_cases": 20,
+  "complete": 2,
+  "incomplete": 0,
+  "passed": 2,
+  "pass_rate_of_complete": 1.0,
+  "pass_rate_of_attempted": 1.0,
+  "failed_checks": {},
+  "cases_with_unresolved_ids": [],
+  "cases_with_tool_errors": [
+    "case_0128719",
+    "case_0138437"
+  ],
+  "stop_reasons": {
+    "model_answered": 2
+  },
+  "prompt_tokens": {
+    "total": 13548,
+    "mean": 6774.0,
+    "median": 6774.0
+  },
+  "output_tokens": {
+    "total": 18086,
+    "mean": 9043.0,
+    "median": 9043.0
+  },
+  "wall_seconds": {
+    "total": 289.509,
+    "mean": 144.755,
+    "median": 144.755,
+    "min": 133.358,
+    "max": 156.151
+  },
+  "note": "Structural checks only. They do not establish factual support. Pass rates are not accuracy: the manifest carries IDs, not labels.",
+  "batch_id": "91ddcae1",
+  "marker": "traces/eval/smoke/eval_batch_91ddcae1.marker",
+  "rows_file": "reports/eval/smoke_validation_42_guard.rows.jsonl",
+  "timestamp": "2026-12-16T12:21:44.906053+00:00"
+}
