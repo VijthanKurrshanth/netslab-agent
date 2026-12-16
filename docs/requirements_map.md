@@ -1,0 +1,85 @@
+# Requirements map
+
+Assignment: "Code Exercise: Energy-Efficient AI Agent for Evidence-Based Network Intrusion Investigation" (UCD NetsLab). Deadline 20 December 2026, 23:59 Irish time.
+
+Status legend: **Done** = artefact exists and has been verified.
+**Partial** = artefact exists but a required element is missing.
+**Pending** = not yet produced.
+
+## Part 1 — Intrusion detection model
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| Dataset version, selected files, sampling documented | `data/raw/`, `data/processed/preparation_metadata.json` | Done |
+| Benign plus at least three attack classes | benign, bruteforce, ddos, probe in `data/processed/*.parquet` | Done |
+| Class distribution and network-feature analysis | `reports/detector_validation.json`, report §2 | Done |
+| Missing values, categoricals, imbalance handled | `scripts/train_detector.py` | Done |
+| Train/validation/test separated; preprocessing and benign reference fitted on train only | `data/processed/`, `preparation_metadata.json` | Done |
+| One lightweight model on a leakage-limiting split | `scripts/train_detector.py`, `models/detector_rf.joblib` | Done |
+| Accuracy, precision, recall, macro F1, per-class F1, confusion matrix | `reports/detector_scoring_validation.json`, `reports/detector_validation.json` | Partial — precision and recall are derivable from the confusion matrix but are not stored as fields; state them explicitly in the report |
+| Predictions and class scores retained; no labels or label-derived fields to the agent | `scripts/toolbox.py` exposes `case_id` and predictors only | Done |
+
+## Part 2 — Tool-using agent
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| Objective, tool descriptions, architecture, input/output schemas, assessment format | `SYSTEM_PROMPT` and `TOOL_SCHEMAS` in `scripts/agent_step3.py` | Done |
+| Agent selects tool order, arguments and follow-up calls | harness loop in `scripts/agent_step3.py` | Done |
+| A case where incomplete or conflicting evidence forces an extra call or an insufficient-evidence decision | deferred-retrieval follow-up and `MAX_NUDGES` nudge, recorded as `deferred_tool_follow_up` and `premature_final_answer` events | Done |
+| Limits on tool calls, tokens and duration, documented | `MAX_REQUESTS = 8`, `MAX_TOOL_CALLS = 8`, `MAX_NUDGES = 1`, `MAX_FOLLOW_UPS = 2`, logged in `run_start` | Done |
+| Behaviour on failure, invalid input and exhausted budget | `tool_call` events with `status: error`, `stop_reason: request_budget_exhausted` | Done |
+| At least three distinct tools, detection mandatory | four tools in `scripts/toolbox.py` | Done |
+| Tools execute working code and return actual results | `scripts/toolbox.py` | Done |
+| At least one successful call to each required tool per investigation | `tool_requirement_met` and `all_four_tools_used` in `scripts/checks.py` | Done |
+| Failed calls retained; retry or declare incomplete | error events kept in the trace; `stop_reason` records the outcome | Done |
+| Open model, downloadable weights, documented licence | `qwen3:4b` via Ollama, `docs/qwen3-info.txt` | Done |
+| No proprietary model as agent, baseline, judge or backend | local Ollama only | Done |
+| Sources, licences, versions, parameter counts, quantisation, prompts, generation settings, hardware | `docs/qwen3-info.txt`, `run_start` event | Partial — quantisation and local hardware must be stated explicitly in the report |
+| Focused local knowledge collection | `knowledge/passages.json`, `knowledge/sources/K01`–`K06.txt` | Done |
+
+## Part 3 — Verifiable justifications
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| Execution records: investigation ID, call ID, tool, arguments, timestamp, status, duration, result | `traces/*/*.jsonl`, `run_id` and `call_id` fields | Done |
+| Evidence IDs on observations, predictions, explanations and passages | `evidence_id` on every successful `tool_call` | Done |
+| Trace exported as JSON/JSONL | `traces/` | Done |
+| Command for rerunning an investigation | `scripts/rerun_investigation.py` | Done |
+| Validation step checking tool completion and citation resolution | `check_answer` in `scripts/checks.py` | Done |
+| Observations with found values and deviation from the benign reference | `inspect_traffic`, `inspect_cited` | Done |
+| Model evidence as feature attribution | `explain_prediction`, `explain_cited` | Done |
+| Security interpretation citing passage IDs and sources | `retrieve_security_knowledge`, `knowledge_cited`, `top_passage_matches_detector_class` | Done |
+| Uncertainty: plausible alternatives and missing context | `limitations` field | Partial — alternatives are carried inside the limitations string rather than as a separate field |
+| Final assessment with case ID, decision, suspected class, severity, key findings, citations, alternatives, limitations, recommended response | answer schema carries `predicted_class`, `findings`, `limitations` only | Pending — severity, recommended response, alternatives and the readable incident report are missing; proposed `scripts/render_incident_report.py` |
+
+## Part 4 — Quality and efficiency
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| At least 20 held-out cases, benign and attack | `manifests/validation_challenge20_seed42.json` | Done |
+| Decision accuracy, macro F1, false-positive rate, abstention/incomplete rate | batch rows plus offline label scoring | Pending |
+| Tool completion proportions and evidence resolution | `reports/eval/*.rows.jsonl` | Pending |
+| Unsupported-claim rate | manual audit | Pending |
+| Manual audit of representative cases | manual audit | Pending |
+| One controlled evidence-removal or tool-failure experiment | harness flag plus checker demonstration | Pending |
+| Baseline versus reduced-resource configuration on the same cases and hardware | `think=True` versus `think=False` | Pending |
+| Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak memory not instrumented | Partial |
+| Energy per investigation with documented method | not measured | Pending |
+| Setup, training and fine-tuning reported separately | detector training only; no fine-tuning | Partial |
+
+## Part 5 — Demonstration video
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| Video of no more than five minutes showing model and environment, event selection, tool execution with IDs and evidence, detector prediction, final assessment, validation and efficiency comparison | not produced | Pending |
+
+## Part 6 — Report and submission
+
+| Requirement | Where it is satisfied | Status |
+|---|---|---|
+| Report of up to six pages: introduction, scientific background, methodology, results, discussion and conclusion | not written | Pending |
+| Main report and links to implementation and video | not assembled | Pending |
+| One complete sample incident report as file plus JSON/JSONL trace | depends on the incident-report renderer | Pending |
+| Source code, dependency versions, model links and licences, configuration, dataset preparation instructions, knowledge-source list, commands for training, evaluation and rerunning | `scripts/`, `uv.lock`, `docs/qwen3-info.txt`, `knowledge/sources/`, `README.md` | Partial — commands and versions exist; a single consolidated command list is missing |
+| Baseline and improved-configuration results with raw logs | depends on the efficiency comparison | Pending |
+```
