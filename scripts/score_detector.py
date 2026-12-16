@@ -12,6 +12,9 @@ AUDIT = Path("reports/audit/validation_challenge20_audit.json")
 OUT = Path("reports/detector_scoring_validation.json")
 LABEL = "attack_category"
 
+if OUT.exists():
+    raise SystemExit(f"{OUT} exists. Move it aside before rescoring.")
+
 pipe = joblib.load(MODEL)
 df = pd.read_parquet(VAL)
 pred = pipe.predict(df[list(pipe.feature_names_in_)])

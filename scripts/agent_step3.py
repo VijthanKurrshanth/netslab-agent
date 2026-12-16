@@ -8,11 +8,17 @@ from pathlib import Path
 
 import ollama
 
+from checks import (KNOWLEDGE_QUERY, REQUIRED_TOOLS, check_answer,
+                    parse_answer)
 from toolbox import Toolbox
 
 MODEL = "qwen3:4b"
-CASE_ID = "case_0000002"
 SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 42
+CASE_ID = sys.argv[3] if len(sys.argv) > 3 else "case_0000002"
+SPLIT = sys.argv[4] if len(sys.argv) > 4 else "validation"
+TRACE_DIR = Path(sys.argv[5]) if len(sys.argv) > 5 else Path("traces/dev")
+if SPLIT not in {"validation", "test"}:
+    sys.exit(f"split must be validation or test, got {SPLIT!r}")
 OPTIONS = {"temperature": 0, "seed": SEED, "num_ctx": 8192}
 MAX_REQUESTS = 8
 MAX_TOOL_CALLS = 8
@@ -54,6 +60,12 @@ Rules:
 - After retrieve_security_knowledge returns, include exactly one finding that
   begins with "Background:" and cites its evidence_id. State only what the
   passage says about the detector's predicted class.
+- Include a finding that states the observed feature values you rely on and
+  cites the evidence_id of the inspect_traffic result.
+- Include a finding that states which features contributed to the detector's
+  score and cites the evidence_id of the explain_prediction result. Give each
+  feature's contribution value. Say "absent" for any category the explanation
+  marks absent.
   
 When you have finished investigating, reply with ONLY a JSON object:
 {"predicted_class": "<class from the detector>",
@@ -116,85 +128,6 @@ def write_event(handle, event):
     print(line, flush=True)
 
 
-def parse_answer(content):
-    text = (content or "").strip()
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text).strip()
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if start != -1 and end > start:
-            try:
-                return json.loads(text[start:end + 1])
-            except json.JSONDecodeError:
-                return None
-        return None
-
-
-def check_answer(answer, evidence, detector_class, tools_used, knowledge_calls):
-    """Mechanical checks only. They do not prove claims are TRUE."""
-    checks = {"json_parsed": isinstance(answer, dict)}
-    findings = answer.get("findings") if checks["json_parsed"] else None
-    well_formed = (
-        isinstance(findings, list) and bool(findings)
-        and all(isinstance(f, dict)
-                and isinstance(f.get("claim"), str)
-                and isinstance(f.get("evidence_ids"), list)
-                for f in findings)
-        and isinstance(answer.get("limitations"), str)
-    )
-    checks["schema_ok"] = bool(well_formed)
-
-    cited, every_claim_cited = set(), False
-    if well_formed:
-        every_claim_cited = all(f["evidence_ids"] for f in findings)
-        for f in findings:
-            cited.update(str(i) for i in f["evidence_ids"])
-    checks["every_finding_cited"] = every_claim_cited
-    checks["unresolved_ids"] = sorted(cited - set(evidence))
-    checks["all_citations_resolve"] = (
-        bool(cited) and not checks["unresolved_ids"]
-    )
-    checks["detector_cited"] = any(
-        evidence.get(i) == "detect_intrusion" for i in cited
-    )
-    checks["class_matches_detector"] = (
-        checks["json_parsed"]
-        and answer.get("predicted_class") == detector_class
-    )
-    checks["tool_requirement_met"] = REQUIRED_TOOLS <= tools_used
-    checks["knowledge_query_as_instructed"] = any(
-        c.get("tool") == "retrieve_security_knowledge"
-        and c.get("query") == KNOWLEDGE_QUERY.get(detector_class)
-        for c in knowledge_calls
-    )
-    knowledge_ids = {c["evidence_id"] for c in knowledge_calls}
-    knowledge_citing = [
-        f for f in (findings or [])
-        if knowledge_ids & {str(i) for i in f["evidence_ids"]}
-    ] if well_formed else []
-    checks["knowledge_findings_labelled_background"] = (
-        all(f["claim"].startswith("Background:") for f in knowledge_citing)
-        if knowledge_citing else None
-    )
-    checks["knowledge_cited"] = any(
-        c.get("evidence_id") in cited for c in knowledge_calls
-    )
-    checks["top_passage_matches_detector_class"] = any(
-        c["classes"][:1] == [detector_class] for c in knowledge_calls
-    )
-    checks["passed"] = all([
-        checks["json_parsed"], checks["schema_ok"],
-        checks["every_finding_cited"], checks["all_citations_resolve"],
-        checks["class_matches_detector"], checks["tool_requirement_met"],
-        checks["detector_cited"], checks["knowledge_cited"],
-        checks["knowledge_findings_labelled_background"] is True,
-        checks["knowledge_query_as_instructed"],
-    ])
-    return checks
-
-
-SPLIT = "validation"      # the evaluation runner will pass "test"
 toolbox = Toolbox(split=SPLIT)
 DISPATCH = {
     "detect_intrusion": toolbox.detect_intrusion,
@@ -205,7 +138,6 @@ DISPATCH = {
 
 client = ollama.Client()
 run_id = uuid.uuid4().hex[:12]
-TRACE_DIR = Path("traces/dev")
 TRACE_DIR.mkdir(parents=True, exist_ok=True)
 trace_path = TRACE_DIR / f"agent_step3_{run_id}.jsonl"
 run_start = time.perf_counter()

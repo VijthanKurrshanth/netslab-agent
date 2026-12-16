@@ -98,6 +98,8 @@ def summarize(path):
             "knowledge_findings_labelled_background"
         ),
         "top_match": checks.get("top_passage_matches_detector_class"),
+        "inspect_cited": checks.get("inspect_cited"),
+        "explain_cited": checks.get("explain_cited"),
         "requests": len(responses),
         "success": len(successes),
         "deferred": len(deferred),
@@ -189,6 +191,7 @@ def main():
     columns = [
         "seed", "mode", "complete", "passed", "query",
         "knowledge_cited", "background", "top_match",
+        "inspect_cited", "explain_cited",
         "requests", "success", "deferred", "other_errors",
         "followups", "defer_followups", "answer_followups",
         "nudges", "prompt_tok", "output_tok", "wall_s",

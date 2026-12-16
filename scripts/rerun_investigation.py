@@ -23,12 +23,20 @@ TRACE_DIR = Path("traces/dev")
 def main():
     seed = sys.argv[1] if len(sys.argv) > 1 else "42"
     mode = sys.argv[2] if len(sys.argv) > 2 else "guard"
+    case_id = sys.argv[3] if len(sys.argv) > 3 else "case_0000002"
+    split = sys.argv[4] if len(sys.argv) > 4 else "validation"
+    trace_dir = Path(sys.argv[5]) if len(sys.argv) > 5 else TRACE_DIR
     if mode not in {"guard", "no_guard"}:
         sys.exit(f"mode must be guard or no_guard, got {mode!r}")
+    if split not in {"validation", "test"}:
+        sys.exit(f"split must be validation or test, got {split!r}")
+    if not trace_dir.is_dir():
+        sys.exit(f"trace directory not found: {trace_dir}")
 
-    before = {p.name for p in TRACE_DIR.glob("agent_step3_*.jsonl")}
+    before = {p.name for p in trace_dir.glob("agent_step3_*.jsonl")}
     proc = subprocess.run(
-        [sys.executable, "scripts/agent_step3.py", seed, mode],
+        [sys.executable, "scripts/agent_step3.py", seed, mode,
+         case_id, split, str(trace_dir)],
         text=True,
         capture_output=True,
     )
@@ -38,7 +46,7 @@ def main():
         sys.exit(f"harness exited with {proc.returncode}")
 
     new = [
-        p for p in TRACE_DIR.glob("agent_step3_*.jsonl")
+        p for p in trace_dir.glob("agent_step3_*.jsonl")
         if p.name not in before
     ]
     if len(new) != 1:
