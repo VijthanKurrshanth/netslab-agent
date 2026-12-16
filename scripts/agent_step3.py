@@ -51,7 +51,10 @@ Rules:
   evidence_id of the detect_intrusion result.
 - A finding that cites retrieved knowledge must begin with "Background:" and
   must not claim the case matches it.
-
+- After retrieve_security_knowledge returns, include exactly one finding that
+  begins with "Background:" and cites its evidence_id. State only what the
+  passage says about the detector's predicted class.
+  
 When you have finished investigating, reply with ONLY a JSON object:
 {"predicted_class": "<class from the detector>",
  "findings": [{"claim": "<one factual statement>",
