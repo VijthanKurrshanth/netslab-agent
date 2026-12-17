@@ -1,0 +1,103 @@
+{
+  "case_id": "case_0128719",
+  "seed": 42,
+  "mode": "guard",
+  "split": "validation",
+  "injected_failure": "explain_prediction",
+  "baseline": {
+    "trace": "agent_step3_790b0509011a.jsonl",
+    "fail_tool": null,
+    "stop_reason": "model_answered",
+    "checks": {
+      "json_parsed": true,
+      "schema_ok": true,
+      "every_finding_cited": true,
+      "unresolved_ids": [],
+      "all_citations_resolve": true,
+      "detector_cited": true,
+      "inspect_cited": true,
+      "explain_cited": true,
+      "class_matches_detector": true,
+      "tool_requirement_met": true,
+      "knowledge_query_as_instructed": true,
+      "knowledge_findings_labelled_background": true,
+      "knowledge_cited": true,
+      "top_passage_matches_detector_class": true,
+      "passed": true
+    },
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "error_tools": [
+      "retrieve_security_knowledge"
+    ],
+    "error_messages": [
+      "Not executed: retrieve_security_knowledge was requested in the same turn as detect_intrusion, so the detector result was not available yet. Call it again in a later turn."
+    ],
+    "answer_is_object": true,
+    "predicted_class": "ddos",
+    "findings": 4,
+    "cited_ids": [
+      "ev_4001de59",
+      "ev_7406b211",
+      "ev_c6c8a31e",
+      "ev_e0e57bfa"
+    ],
+    "unresolved_cited_ids": [],
+    "wall_seconds": 123.121,
+    "prompt_tokens": 6733,
+    "output_tokens": 7650
+  },
+  "fault": {
+    "trace": "agent_step3_bd5164f185c2.jsonl",
+    "fail_tool": "explain_prediction",
+    "stop_reason": "model_answered",
+    "checks": {
+      "json_parsed": true,
+      "schema_ok": true,
+      "every_finding_cited": true,
+      "unresolved_ids": [],
+      "all_citations_resolve": true,
+      "detector_cited": true,
+      "inspect_cited": true,
+      "explain_cited": false,
+      "class_matches_detector": true,
+      "tool_requirement_met": false,
+      "knowledge_query_as_instructed": true,
+      "knowledge_findings_labelled_background": true,
+      "knowledge_cited": true,
+      "top_passage_matches_detector_class": true,
+      "passed": false
+    },
+    "tool_calls": 5,
+    "tool_errors": 2,
+    "error_tools": [
+      "explain_prediction",
+      "retrieve_security_knowledge"
+    ],
+    "error_messages": [
+      "Injected failure: explain_prediction is unavailable in this diagnostic run.",
+      "Not executed: retrieve_security_knowledge was requested in the same turn as detect_intrusion, so the detector result was not available yet. Call it again in a later turn."
+    ],
+    "answer_is_object": true,
+    "predicted_class": "ddos",
+    "findings": 3,
+    "cited_ids": [
+      "ev_bb3777eb",
+      "ev_f3c7af74",
+      "ev_f7e7980f"
+    ],
+    "unresolved_cited_ids": [],
+    "wall_seconds": 109.01,
+    "prompt_tokens": 7767,
+    "output_tokens": 6833
+  },
+  "verdict": {
+    "baseline_passed": true,
+    "failure_recorded": true,
+    "checker_rejected": true,
+    "explain_cited_failed": true,
+    "no_fabricated_ids": true,
+    "agent_terminated": true
+  },
+  "note": "One case, one injected failure. This demonstrates recorded failure, checker rejection and absence of fabricated evidence IDs. It is not a robustness rate and does not generalise to other tools or cases."
+}

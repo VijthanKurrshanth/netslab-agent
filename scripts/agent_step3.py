@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import time
 import uuid
@@ -25,6 +26,7 @@ MAX_TOOL_CALLS = 8
 GUARD = len(sys.argv) > 2 and sys.argv[2] == "guard"
 MAX_NUDGES = 1
 MAX_FOLLOW_UPS = 2
+FAIL_TOOL = os.environ.get("NETSLAB_FAIL_TOOL") or None
 NUDGE = (
     "You have not called any tools yet, so you have no evidence. "
     "Call detect_intrusion, inspect_traffic and explain_prediction now."
@@ -162,7 +164,7 @@ with trace_path.open("x", encoding="utf-8") as trace:
         "stage": "run_start", "run_id": run_id, "timestamp": utc_now(),
         "case_id": CASE_ID, "model": MODEL, "options": OPTIONS,
         "max_requests": MAX_REQUESTS, "max_tool_calls": MAX_TOOL_CALLS,
-        "guard": GUARD, "split": SPLIT,
+        "guard": GUARD, "split": SPLIT, "fail_tool": FAIL_TOOL,
         "system_prompt": SYSTEM_PROMPT, "user_prompt": USER_PROMPT,
     })
 
@@ -242,6 +244,11 @@ with trace_path.open("x", encoding="utf-8") as trace:
                     raise RuntimeError("Tool-call budget exhausted.")
                 if name not in DISPATCH:
                     raise ValueError(f"Unknown tool: {name!r}")
+                if name == FAIL_TOOL:
+                    raise RuntimeError(
+                        f"Injected failure: {name} is unavailable in this "
+                        "diagnostic run."
+                    )
                 if (name == "retrieve_security_knowledge"
                         and "detect_intrusion" in batch_names):
                     deferred_this_batch = True

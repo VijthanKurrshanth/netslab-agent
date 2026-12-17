@@ -61,7 +61,7 @@ Status legend: **Done** = artefact exists and has been verified.
 | Tool completion proportions and evidence resolution | `reports/eval/eval_validation_42_guard.json`, `reports/eval/eval_validation_42_guard.rows.jsonl` | Done — 20/20 complete, 20/20 structurally passed, `failed_checks` empty, no unresolved evidence IDs, 4 successful tool calls per case |
 | Unsupported-claim rate | manual audit | Pending |
 | Manual audit of representative cases | manual audit | Pending |
-| One controlled evidence-removal or tool-failure experiment | harness flag plus checker demonstration | Pending |
+| One controlled evidence-removal or tool-failure experiment | `scripts/diagnose_tool_failure.py`, `reports/eval/tool_failure_diagnostic.json` | Done — one case (`case_0128719`, seed 42) with `explain_prediction` injected as failing via `NETSLAB_FAIL_TOOL`; failure recorded, `explain_cited` and `tool_requirement_met` both fail, `passed` false, no unresolved or fabricated evidence IDs; one case and one injected failure, not a robustness rate |
 | Baseline versus reduced-resource configuration on the same cases and hardware | `think=True` versus `think=False` | Pending |
 | Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak memory not instrumented | Partial — measured per case (wall 114.1–241.6 s, mean 173.7 s; prompt tokens mean 10,050.85; output tokens mean 10,413.4); peak memory still not instrumented |
 | Energy per investigation with documented method | not measured | Pending |
