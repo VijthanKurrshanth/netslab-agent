@@ -50,20 +50,20 @@ Status legend: **Done** = artefact exists and has been verified.
 | Model evidence as feature attribution | `explain_prediction`, `explain_cited` | Done |
 | Security interpretation citing passage IDs and sources | `retrieve_security_knowledge`, `knowledge_cited`, `top_passage_matches_detector_class` | Done |
 | Uncertainty: plausible alternatives and missing context | `limitations` field | Partial — alternatives are carried inside the limitations string rather than as a separate field |
-| Final assessment with case ID, decision, suspected class, severity, key findings, citations, alternatives, limitations, recommended response | answer schema carries `predicted_class`, `findings`, `limitations` only | Pending — severity, recommended response, alternatives and the readable incident report are missing; proposed `scripts/render_incident_report.py` |
+| Final assessment with case ID, decision, suspected class, severity, key findings, citations, alternatives, limitations, recommended response | `scripts/render_incident_report.py`, `docs/class_response_map.json`, `reports/sample_incident_report.md` | Done — rendered outside the answer schema, which still carries `predicted_class`, `findings` and `limitations` only; severity and response come from the documented policy table, alternatives from the detector's recorded class scores |
 
 ## Part 4 — Quality and efficiency
 
 | Requirement | Where it is satisfied | Status |
 |---|---|---|
 | At least 20 held-out cases, benign and attack | `manifests/validation_challenge20_seed42.json` | Done |
-| Decision accuracy, macro F1, false-positive rate, abstention/incomplete rate | batch rows plus offline label scoring | Pending |
-| Tool completion proportions and evidence resolution | `reports/eval/*.rows.jsonl` | Pending |
+| Decision accuracy, macro F1, false-positive rate, abstention/incomplete rate | `reports/eval/agent_scoring_validation_42_guard.json`, `scripts/score_agent_labels.py` | Done — 20/20 decided, abstention 0.0, accuracy 0.6, macro F1 0.6267, benign-as-attack 2/5 = 0.4; accuracy is bounded by the detector because `class_matches_detector` forces the agent's class to equal the detector's, so this figure measures the detector on an error-enriched manifest, not agent classification skill |
+| Tool completion proportions and evidence resolution | `reports/eval/eval_validation_42_guard.json`, `reports/eval/eval_validation_42_guard.rows.jsonl` | Done — 20/20 complete, 20/20 structurally passed, `failed_checks` empty, no unresolved evidence IDs, 4 successful tool calls per case |
 | Unsupported-claim rate | manual audit | Pending |
 | Manual audit of representative cases | manual audit | Pending |
 | One controlled evidence-removal or tool-failure experiment | harness flag plus checker demonstration | Pending |
 | Baseline versus reduced-resource configuration on the same cases and hardware | `think=True` versus `think=False` | Pending |
-| Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak memory not instrumented | Partial |
+| Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak memory not instrumented | Partial — measured per case (wall 114.1–241.6 s, mean 173.7 s; prompt tokens mean 10,050.85; output tokens mean 10,413.4); peak memory still not instrumented |
 | Energy per investigation with documented method | not measured | Pending |
 | Setup, training and fine-tuning reported separately | detector training only; no fine-tuning | Partial |
 
@@ -79,7 +79,6 @@ Status legend: **Done** = artefact exists and has been verified.
 |---|---|---|
 | Report of up to six pages: introduction, scientific background, methodology, results, discussion and conclusion | not written | Pending |
 | Main report and links to implementation and video | not assembled | Pending |
-| One complete sample incident report as file plus JSON/JSONL trace | depends on the incident-report renderer | Pending |
+| One complete sample incident report as file plus JSON/JSONL trace | `reports/sample_incident_report.md`, `traces/eval/agent_step3_4bcc892da542.jsonl` | Done — rendered from `case_0128719`; all nine required elements present, structural citation check `True`, every cited ID resolves |
 | Source code, dependency versions, model links and licences, configuration, dataset preparation instructions, knowledge-source list, commands for training, evaluation and rerunning | `scripts/`, `uv.lock`, `docs/qwen3-info.txt`, `knowledge/sources/`, `README.md` | Partial — commands and versions exist; a single consolidated command list is missing |
 | Baseline and improved-configuration results with raw logs | depends on the efficiency comparison | Pending |
-```

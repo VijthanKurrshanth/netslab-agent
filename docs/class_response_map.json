@@ -1,0 +1,25 @@
+{
+  "basis": "Provisional, rule-based triage guidance. Severity is not inferred from detector confidence and does not establish that an incident occurred.",
+  "classes": {
+    "benign": {
+      "severity": "Low",
+      "response": "Do not escalate based on the detector prediction alone. Retain the result for routine monitoring and verify the surrounding operational context.",
+      "decision": "No attack indicated; do not escalate."
+    },
+    "bruteforce": {
+      "severity": "Medium",
+      "response": "Review authentication logs and relevant account activity. Apply account or source restrictions only under the organisation's approved response procedure and after corroboration.",
+      "decision": "Attack suspected; escalate for triage."
+    },
+    "ddos": {
+      "severity": "High",
+      "response": "Check service availability and traffic-rate evidence. If corroborated, follow the organisation's established denial-of-service response procedure.",
+      "decision": "Attack suspected; escalate for triage."
+    },
+    "probe": {
+      "severity": "Low",
+      "response": "Review the observed connection and service-access patterns, and determine whether the activity is authorised scanning before escalating.",
+      "decision": "Attack suspected; escalate for triage."
+    }
+  }
+}
