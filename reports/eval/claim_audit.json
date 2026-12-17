@@ -1,0 +1,33 @@
+{
+  "claims": 24,
+  "cases": 6,
+  "counts": {
+    "supported": 23,
+    "partial": 1
+  },
+  "unsupported_rate": 0.0,
+  "unsupported_or_partial_rate": 0.0417,
+  "resolves_all": true,
+  "by_case": {
+    "case_0128719": {
+      "supported": 4
+    },
+    "case_0360030": {
+      "supported": 3,
+      "partial": 1
+    },
+    "case_0424926": {
+      "supported": 4
+    },
+    "case_0446753": {
+      "supported": 4
+    },
+    "case_1569055": {
+      "supported": 4
+    },
+    "case_1589851": {
+      "supported": 4
+    }
+  },
+  "note": "Manual audit of six sampled cases. Support is a human judgement; the checker only proves that cited IDs resolve."
+}
