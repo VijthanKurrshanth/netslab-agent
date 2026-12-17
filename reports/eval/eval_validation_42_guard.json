@@ -1,0 +1,54 @@
+{
+  "manifest": "manifests/validation_challenge20_seed42.json",
+  "split": "validation",
+  "seed": 42,
+  "mode": "guard",
+  "model": "qwen3:4b",
+  "attempted": 20,
+  "manifest_cases": 20,
+  "complete": 20,
+  "incomplete": 0,
+  "passed": 20,
+  "pass_rate_of_complete": 1.0,
+  "pass_rate_of_attempted": 1.0,
+  "failed_checks": {},
+  "cases_with_unresolved_ids": [],
+  "cases_with_tool_errors": [
+    "case_0128719",
+    "case_0138437",
+    "case_0432447",
+    "case_0440868",
+    "case_0446753",
+    "case_0526185",
+    "case_0622239",
+    "case_0627756",
+    "case_1588752",
+    "case_1589851",
+    "case_1716359"
+  ],
+  "stop_reasons": {
+    "model_answered": 20
+  },
+  "prompt_tokens": {
+    "total": 201017,
+    "mean": 10050.85,
+    "median": 9972.0
+  },
+  "output_tokens": {
+    "total": 208268,
+    "mean": 10413.4,
+    "median": 10249.5
+  },
+  "wall_seconds": {
+    "total": 3474.111,
+    "mean": 173.706,
+    "median": 171.142,
+    "min": 114.051,
+    "max": 241.551
+  },
+  "note": "Structural checks only. They do not establish factual support. Pass rates are not accuracy: the manifest carries IDs, not labels.",
+  "batch_id": "f277bd38",
+  "marker": "traces/eval/eval_batch_f277bd38.marker",
+  "rows_file": "reports/eval/eval_validation_42_guard.rows.jsonl",
+  "timestamp": "2026-12-17T06:11:16.341928+00:00"
+}
