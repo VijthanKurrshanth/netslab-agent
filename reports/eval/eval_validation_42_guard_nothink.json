@@ -1,0 +1,76 @@
+{
+  "manifest": "manifests/validation_challenge20_seed42.json",
+  "split": "validation",
+  "seed": 42,
+  "mode": "guard",
+  "model": "qwen3:4b",
+  "attempted": 20,
+  "manifest_cases": 20,
+  "complete": 20,
+  "incomplete": 0,
+  "passed": 5,
+  "pass_rate_of_complete": 0.25,
+  "pass_rate_of_attempted": 0.25,
+  "failed_checks": {
+    "schema_ok": 15,
+    "every_finding_cited": 15,
+    "all_citations_resolve": 15,
+    "detector_cited": 15,
+    "inspect_cited": 15,
+    "explain_cited": 15,
+    "knowledge_cited": 15,
+    "json_parsed": 14,
+    "class_matches_detector": 14,
+    "tool_requirement_met": 2,
+    "knowledge_query_as_instructed": 2,
+    "top_passage_matches_detector_class": 2
+  },
+  "cases_with_unresolved_ids": [],
+  "cases_with_tool_errors": [
+    "case_0128719",
+    "case_0138437",
+    "case_0258202",
+    "case_0383979",
+    "case_0424926",
+    "case_0432328",
+    "case_0432447",
+    "case_0440868",
+    "case_0446753",
+    "case_0611148",
+    "case_0622239",
+    "case_0627756",
+    "case_1569055",
+    "case_1588752",
+    "case_1589851",
+    "case_1661822"
+  ],
+  "stop_reasons": {
+    "model_answered": 20
+  },
+  "prompt_tokens": {
+    "total": 345896,
+    "mean": 17294.8,
+    "median": 17288.0
+  },
+  "output_tokens": {
+    "total": 165016,
+    "mean": 8250.8,
+    "median": 7953.5
+  },
+  "wall_seconds": {
+    "total": 2992.94,
+    "mean": 149.647,
+    "median": 140.085,
+    "min": 67.198,
+    "max": 274.827
+  },
+  "peak_rss_kb": {
+    "max": 456112,
+    "mean": 448745.0
+  },
+  "note": "Structural checks only. They do not establish factual support. Pass rates are not accuracy: the manifest carries IDs, not labels.",
+  "batch_id": "44f0f5c3",
+  "marker": "traces/eval/nothink/eval_batch_44f0f5c3.marker",
+  "rows_file": "reports/eval/eval_validation_42_guard_nothink.rows.jsonl",
+  "timestamp": "2026-12-17T08:56:14.888008+00:00"
+}

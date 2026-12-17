@@ -62,8 +62,8 @@ Status legend: **Done** = artefact exists and has been verified.
 | Unsupported-claim rate | manual audit | Pending |
 | Manual audit of representative cases | manual audit | Pending |
 | One controlled evidence-removal or tool-failure experiment | `scripts/diagnose_tool_failure.py`, `reports/eval/tool_failure_diagnostic.json` | Done — one case (`case_0128719`, seed 42) with `explain_prediction` injected as failing via `NETSLAB_FAIL_TOOL`; failure recorded, `explain_cited` and `tool_requirement_met` both fail, `passed` false, no unresolved or fabricated evidence IDs; one case and one injected failure, not a robustness rate |
-| Baseline versus reduced-resource configuration on the same cases and hardware | `think=True` versus `think=False` | Pending |
-| Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak memory not instrumented | Partial — measured per case (wall 114.1–241.6 s, mean 173.7 s; prompt tokens mean 10,050.85; output tokens mean 10,413.4); peak memory still not instrumented |
+| Baseline versus reduced-resource configuration on the same cases and hardware | `scripts/compare_efficiency.py`, `reports/eval/efficiency_comparison.json`, `reports/eval/eval_validation_42_guard_nothink.json` | Done — 20 shared cases, seed 42, same machine; `think=False` gives −13.85% wall time and −20.77% output tokens but +72.07% prompt tokens (+24.83% total tokens) and 5/20 structural passes against 20/20, with 15 pass flips, all `True -> False`; the prompt growth is fully accounted for by inline reasoning being re-sent each turn (35.39× more `content` chars, `thinking` chars zero, 3.77 chars/token, 0.1% residual) |
+| Latency, tokens, call counts, peak memory | batch rows carry latency, tokens and calls; peak RSS instrumented for the reduced run only | Partial — baseline rows predate the `peak_rss_kb` field, so peak memory is unpaired until the baseline is re-run with the patched harness |
 | Energy per investigation with documented method | not measured | Pending |
 | Setup, training and fine-tuning reported separately | detector training only; no fine-tuning | Partial |
 

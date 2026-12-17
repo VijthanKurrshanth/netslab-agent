@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import resource
 import time
 import uuid
 import sys
@@ -27,6 +28,7 @@ GUARD = len(sys.argv) > 2 and sys.argv[2] == "guard"
 MAX_NUDGES = 1
 MAX_FOLLOW_UPS = 2
 FAIL_TOOL = os.environ.get("NETSLAB_FAIL_TOOL") or None
+THINK = os.environ.get("NETSLAB_THINK", "1") not in {"0", "false", "False"}
 NUDGE = (
     "You have not called any tools yet, so you have no evidence. "
     "Call detect_intrusion, inspect_traffic and explain_prediction now."
@@ -165,6 +167,7 @@ with trace_path.open("x", encoding="utf-8") as trace:
         "case_id": CASE_ID, "model": MODEL, "options": OPTIONS,
         "max_requests": MAX_REQUESTS, "max_tool_calls": MAX_TOOL_CALLS,
         "guard": GUARD, "split": SPLIT, "fail_tool": FAIL_TOOL,
+        "think": THINK,
         "system_prompt": SYSTEM_PROMPT, "user_prompt": USER_PROMPT,
     })
 
@@ -172,7 +175,7 @@ with trace_path.open("x", encoding="utf-8") as trace:
         t0 = time.perf_counter()
         response = client.chat(
             model=MODEL, messages=messages, tools=TOOL_SCHEMAS,
-            think=True, options=OPTIONS,
+            think=THINK, options=OPTIONS,
         )
         message = response.message
         tokens["prompt"] += response.prompt_eval_count or 0
@@ -313,6 +316,7 @@ with trace_path.open("x", encoding="utf-8") as trace:
         "total_prompt_tokens": tokens["prompt"],
         "total_output_tokens": tokens["output"],
         "total_wall_seconds": round(time.perf_counter() - run_start, 3),
+        "peak_rss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "guard": GUARD, "nudges": nudges,
         "follow_ups": follow_ups,
         "trace_file": str(trace_path),

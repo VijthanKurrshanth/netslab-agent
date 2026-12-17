@@ -93,6 +93,7 @@ def summarize_trace(path, case_id):
             e.get("output_tokens") or 0 for e in responses
         ),
         "wall_s": finish.get("total_wall_seconds"),
+        "peak_rss_kb": finish.get("peak_rss_kb"),
         "bad_lines": bad_lines,
         "seed": (start.get("options") or {}).get("seed"),
         "split": start.get("split"),
@@ -137,6 +138,7 @@ def run_case(case_id, args, trace_dir):
             "prompt_tok": 0,
             "output_tok": 0,
             "wall_s": elapsed,
+            "peak_rss_kb": None,
             "bad_lines": 0,
             "seed": args.seed,
             "split": args.split,
@@ -174,6 +176,11 @@ def aggregate(rows, args, manifest):
     ]
     prompts = [r["prompt_tok"] for r in complete]
     outputs = [r["output_tok"] for r in complete]
+
+    rss = [
+        r["peak_rss_kb"] for r in complete
+        if isinstance(r.get("peak_rss_kb"), (int, float))
+    ]
 
     return {
         "manifest": str(args.manifest),
@@ -217,6 +224,9 @@ def aggregate(rows, args, manifest):
             "median": median(walls),
             "min": min(walls) if walls else None,
             "max": max(walls) if walls else None,
+        },
+        "peak_rss_kb": {
+            "max": max(rss) if rss else None, "mean": mean(rss),
         },
         "note": (
             "Structural checks only. They do not establish factual "
