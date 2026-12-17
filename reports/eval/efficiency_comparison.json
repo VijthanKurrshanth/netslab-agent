@@ -1,5 +1,5 @@
 {
-  "baseline_rows": "reports/eval/eval_validation_42_guard.rows.jsonl",
+  "baseline_rows": "reports/eval/eval_validation_42_guard_think.rows.jsonl",
   "reduced_rows": "reports/eval/eval_validation_42_guard_nothink.rows.jsonl",
   "shared_cases": 20,
   "baseline": {
@@ -9,27 +9,27 @@
     "pass_rate_of_complete": 1.0,
     "wall_seconds": {
       "n": 20,
-      "total": 3474.111,
-      "mean": 173.706,
-      "median": 171.142
+      "total": 3038.107,
+      "mean": 151.905,
+      "median": 147.767
     },
     "prompt_tokens": {
       "n": 20,
-      "total": 201017,
-      "mean": 10050.85,
-      "median": 9972.0
+      "total": 181717,
+      "mean": 9085.85,
+      "median": 7882.5
     },
     "output_tokens": {
       "n": 20,
-      "total": 208268,
-      "mean": 10413.4,
-      "median": 10249.5
+      "total": 180864,
+      "mean": 9043.2,
+      "median": 8840.0
     },
     "requests": {
       "n": 20,
-      "total": 80,
-      "mean": 4.0,
-      "median": 4.0
+      "total": 73,
+      "mean": 3.65,
+      "median": 3.0
     },
     "tool_calls": {
       "n": 20,
@@ -37,12 +37,12 @@
       "mean": 4.0,
       "median": 4.0
     },
-    "tool_errors_total": 11,
+    "tool_errors_total": 12,
     "peak_rss_kb": {
-      "n": 0,
-      "total": null,
-      "mean": null,
-      "median": null
+      "n": 20,
+      "total": 8950652,
+      "mean": 447532.6,
+      "median": 448794.0
     }
   },
   "reduced": {
@@ -89,30 +89,30 @@
     }
   },
   "change_percent": {
-    "wall_seconds_mean": -13.85,
-    "output_tokens_mean": -20.77,
-    "prompt_tokens_mean": 72.07,
-    "requests_mean": -6.25,
-    "peak_rss_kb_mean": null,
+    "wall_seconds_mean": -1.49,
+    "output_tokens_mean": -8.76,
+    "prompt_tokens_mean": 90.35,
+    "requests_mean": 2.74,
+    "peak_rss_kb_mean": 0.27,
     "pass_rate_of_complete": -75.0
   },
   "pass_flips": [
     {
       "case_id": "case_0128719",
       "wall_s": [
-        218.718,
+        149.685,
         161.714
       ],
       "output_tok": [
-        13438,
+        9234,
         9303
       ],
       "prompt_tok": [
-        9826,
+        6354,
         17133
       ],
       "requests": [
-        4,
+        3,
         4
       ],
       "passed": [
@@ -127,15 +127,15 @@
     {
       "case_id": "case_0138437",
       "wall_s": [
-        145.809,
+        188.608,
         136.703
       ],
       "output_tok": [
-        9058,
+        11341,
         7783
       ],
       "prompt_tok": [
-        7281,
+        6769,
         14745
       ],
       "requests": [
@@ -154,16 +154,70 @@
     {
       "case_id": "case_0258202",
       "wall_s": [
-        153.19,
+        132.595,
         88.051
       ],
       "output_tok": [
-        9334,
+        7849,
         5071
       ],
       "prompt_tok": [
-        10483,
+        7946,
         10790
+      ],
+      "requests": [
+        3,
+        3
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0424926",
+      "wall_s": [
+        104.459,
+        88.618
+      ],
+      "output_tok": [
+        6246,
+        5094
+      ],
+      "prompt_tok": [
+        6605,
+        10007
+      ],
+      "requests": [
+        3,
+        3
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0432328",
+      "wall_s": [
+        145.85,
+        156.167
+      ],
+      "output_tok": [
+        8610,
+        8630
+      ],
+      "prompt_tok": [
+        10339,
+        12566
       ],
       "requests": [
         4,
@@ -179,22 +233,22 @@
       ]
     },
     {
-      "case_id": "case_0424926",
+      "case_id": "case_0432447",
       "wall_s": [
-        191.362,
-        88.618
+        259.684,
+        227.961
       ],
       "output_tok": [
-        11198,
-        5094
+        15079,
+        12163
       ],
       "prompt_tok": [
-        19872,
-        10007
+        12211,
+        20750
       ],
       "requests": [
-        6,
-        3
+        5,
+        4
       ],
       "passed": [
         true,
@@ -206,18 +260,18 @@
       ]
     },
     {
-      "case_id": "case_0432328",
+      "case_id": "case_0440868",
       "wall_s": [
-        241.551,
-        156.167
+        240.296,
+        97.915
       ],
       "output_tok": [
-        14043,
-        8630
+        14133,
+        5597
       ],
       "prompt_tok": [
-        12766,
-        12566
+        11890,
+        12590
       ],
       "requests": [
         5,
@@ -233,71 +287,17 @@
       ]
     },
     {
-      "case_id": "case_0432447",
-      "wall_s": [
-        173.324,
-        227.961
-      ],
-      "output_tok": [
-        10274,
-        12163
-      ],
-      "prompt_tok": [
-        7154,
-        20750
-      ],
-      "requests": [
-        3,
-        4
-      ],
-      "passed": [
-        true,
-        false
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
-      "case_id": "case_0440868",
-      "wall_s": [
-        114.051,
-        97.915
-      ],
-      "output_tok": [
-        6950,
-        5597
-      ],
-      "prompt_tok": [
-        6954,
-        12590
-      ],
-      "requests": [
-        3,
-        3
-      ],
-      "passed": [
-        true,
-        false
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
       "case_id": "case_0526185",
       "wall_s": [
-        116.647,
+        99.786,
         193.768
       ],
       "output_tok": [
-        6998,
+        6017,
         10345
       ],
       "prompt_tok": [
-        7300,
+        6579,
         26772
       ],
       "requests": [
@@ -316,19 +316,19 @@
     {
       "case_id": "case_0611148",
       "wall_s": [
-        222.93,
+        160.105,
         222.17
       ],
       "output_tok": [
-        13285,
+        9519,
         11711
       ],
       "prompt_tok": [
-        11678,
+        9791,
         26599
       ],
       "requests": [
-        5,
+        4,
         5
       ],
       "passed": [
@@ -343,19 +343,19 @@
     {
       "case_id": "case_0622239",
       "wall_s": [
-        168.959,
+        115.31,
         106.318
       ],
       "output_tok": [
-        10225,
+        6961,
         6004
       ],
       "prompt_tok": [
-        10118,
+        6379,
         11763
       ],
       "requests": [
-        4,
+        3,
         3
       ],
       "passed": [
@@ -370,15 +370,15 @@
     {
       "case_id": "case_0627756",
       "wall_s": [
-        137.134,
+        102.597,
         143.468
       ],
       "output_tok": [
-        8319,
+        6275,
         8124
       ],
       "prompt_tok": [
-        7081,
+        6555,
         17984
       ],
       "requests": [
@@ -397,15 +397,15 @@
     {
       "case_id": "case_1569055",
       "wall_s": [
-        208.91,
+        178.698,
         169.213
       ],
       "output_tok": [
-        12356,
+        10641,
         9080
       ],
       "prompt_tok": [
-        12601,
+        12639,
         19807
       ],
       "requests": [
@@ -424,15 +424,15 @@
     {
       "case_id": "case_1588752",
       "wall_s": [
-        114.099,
+        106.254,
         98.718
       ],
       "output_tok": [
-        6978,
+        6442,
         5565
       ],
       "prompt_tok": [
-        6432,
+        7030,
         11961
       ],
       "requests": [
@@ -451,15 +451,15 @@
     {
       "case_id": "case_1589851",
       "wall_s": [
-        157.738,
+        154.564,
         102.583
       ],
       "output_tok": [
-        9420,
+        9070,
         5805
       ],
       "prompt_tok": [
-        6997,
+        8329,
         12615
       ],
       "requests": [
@@ -478,15 +478,15 @@
     {
       "case_id": "case_1716359",
       "wall_s": [
-        150.419,
+        98.738,
         202.497
       ],
       "output_tok": [
-        8998,
+        6055,
         11140
       ],
       "prompt_tok": [
-        7805,
+        6737,
         17443
       ],
       "requests": [
@@ -507,19 +507,19 @@
     {
       "case_id": "case_0128719",
       "wall_s": [
-        218.718,
+        149.685,
         161.714
       ],
       "output_tok": [
-        13438,
+        9234,
         9303
       ],
       "prompt_tok": [
-        9826,
+        6354,
         17133
       ],
       "requests": [
-        4,
+        3,
         4
       ],
       "passed": [
@@ -534,15 +534,15 @@
     {
       "case_id": "case_0138437",
       "wall_s": [
-        145.809,
+        188.608,
         136.703
       ],
       "output_tok": [
-        9058,
+        11341,
         7783
       ],
       "prompt_tok": [
-        7281,
+        6769,
         14745
       ],
       "requests": [
@@ -561,16 +561,124 @@
     {
       "case_id": "case_0258202",
       "wall_s": [
-        153.19,
+        132.595,
         88.051
       ],
       "output_tok": [
-        9334,
+        7849,
         5071
       ],
       "prompt_tok": [
-        10483,
+        7946,
         10790
+      ],
+      "requests": [
+        3,
+        3
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0360030",
+      "wall_s": [
+        193.274,
+        203.999
+      ],
+      "output_tok": [
+        11379,
+        11092
+      ],
+      "prompt_tok": [
+        11385,
+        27330
+      ],
+      "requests": [
+        4,
+        5
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0383979",
+      "wall_s": [
+        171.238,
+        136.617
+      ],
+      "output_tok": [
+        10067,
+        7433
+      ],
+      "prompt_tok": [
+        11343,
+        19794
+      ],
+      "requests": [
+        4,
+        4
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0424926",
+      "wall_s": [
+        104.459,
+        88.618
+      ],
+      "output_tok": [
+        6246,
+        5094
+      ],
+      "prompt_tok": [
+        6605,
+        10007
+      ],
+      "requests": [
+        3,
+        3
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "stop": [
+        "model_answered",
+        "model_answered"
+      ]
+    },
+    {
+      "case_id": "case_0432328",
+      "wall_s": [
+        145.85,
+        156.167
+      ],
+      "output_tok": [
+        8610,
+        8630
+      ],
+      "prompt_tok": [
+        10339,
+        12566
       ],
       "requests": [
         4,
@@ -586,129 +694,21 @@
       ]
     },
     {
-      "case_id": "case_0360030",
-      "wall_s": [
-        211.23,
-        203.999
-      ],
-      "output_tok": [
-        12765,
-        11092
-      ],
-      "prompt_tok": [
-        12159,
-        27330
-      ],
-      "requests": [
-        5,
-        5
-      ],
-      "passed": [
-        true,
-        true
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
-      "case_id": "case_0383979",
-      "wall_s": [
-        197.967,
-        136.617
-      ],
-      "output_tok": [
-        11903,
-        7433
-      ],
-      "prompt_tok": [
-        11727,
-        19794
-      ],
-      "requests": [
-        5,
-        4
-      ],
-      "passed": [
-        true,
-        true
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
-      "case_id": "case_0424926",
-      "wall_s": [
-        191.362,
-        88.618
-      ],
-      "output_tok": [
-        11198,
-        5094
-      ],
-      "prompt_tok": [
-        19872,
-        10007
-      ],
-      "requests": [
-        6,
-        3
-      ],
-      "passed": [
-        true,
-        false
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
-      "case_id": "case_0432328",
-      "wall_s": [
-        241.551,
-        156.167
-      ],
-      "output_tok": [
-        14043,
-        8630
-      ],
-      "prompt_tok": [
-        12766,
-        12566
-      ],
-      "requests": [
-        5,
-        3
-      ],
-      "passed": [
-        true,
-        false
-      ],
-      "stop": [
-        "model_answered",
-        "model_answered"
-      ]
-    },
-    {
       "case_id": "case_0432447",
       "wall_s": [
-        173.324,
+        259.684,
         227.961
       ],
       "output_tok": [
-        10274,
+        15079,
         12163
       ],
       "prompt_tok": [
-        7154,
+        12211,
         20750
       ],
       "requests": [
-        3,
+        5,
         4
       ],
       "passed": [
@@ -723,19 +723,19 @@
     {
       "case_id": "case_0440868",
       "wall_s": [
-        114.051,
+        240.296,
         97.915
       ],
       "output_tok": [
-        6950,
+        14133,
         5597
       ],
       "prompt_tok": [
-        6954,
+        11890,
         12590
       ],
       "requests": [
-        3,
+        5,
         3
       ],
       "passed": [
@@ -750,19 +750,19 @@
     {
       "case_id": "case_0446753",
       "wall_s": [
-        131.158,
+        183.377,
         67.198
       ],
       "output_tok": [
-        7857,
+        10753,
         3932
       ],
       "prompt_tok": [
-        7356,
+        17854,
         9901
       ],
       "requests": [
-        3,
+        6,
         3
       ],
       "passed": [
@@ -777,19 +777,19 @@
     {
       "case_id": "case_0484828",
       "wall_s": [
-        188.532,
+        132.721,
         274.827
       ],
       "output_tok": [
-        11291,
+        7922,
         14744
       ],
       "prompt_tok": [
-        11855,
+        7819,
         26501
       ],
       "requests": [
-        5,
+        3,
         5
       ],
       "passed": [
@@ -804,15 +804,15 @@
     {
       "case_id": "case_0526185",
       "wall_s": [
-        116.647,
+        99.786,
         193.768
       ],
       "output_tok": [
-        6998,
+        6017,
         10345
       ],
       "prompt_tok": [
-        7300,
+        6579,
         26772
       ],
       "requests": [
@@ -831,19 +831,19 @@
     {
       "case_id": "case_0611148",
       "wall_s": [
-        222.93,
+        160.105,
         222.17
       ],
       "output_tok": [
-        13285,
+        9519,
         11711
       ],
       "prompt_tok": [
-        11678,
+        9791,
         26599
       ],
       "requests": [
-        5,
+        4,
         5
       ],
       "passed": [
@@ -858,19 +858,19 @@
     {
       "case_id": "case_0622239",
       "wall_s": [
-        168.959,
+        115.31,
         106.318
       ],
       "output_tok": [
-        10225,
+        6961,
         6004
       ],
       "prompt_tok": [
-        10118,
+        6379,
         11763
       ],
       "requests": [
-        4,
+        3,
         3
       ],
       "passed": [
@@ -885,15 +885,15 @@
     {
       "case_id": "case_0627756",
       "wall_s": [
-        137.134,
+        102.597,
         143.468
       ],
       "output_tok": [
-        8319,
+        6275,
         8124
       ],
       "prompt_tok": [
-        7081,
+        6555,
         17984
       ],
       "requests": [
@@ -912,15 +912,15 @@
     {
       "case_id": "case_1569055",
       "wall_s": [
-        208.91,
+        178.698,
         169.213
       ],
       "output_tok": [
-        12356,
+        10641,
         9080
       ],
       "prompt_tok": [
-        12601,
+        12639,
         19807
       ],
       "requests": [
@@ -939,15 +939,15 @@
     {
       "case_id": "case_1588752",
       "wall_s": [
-        114.099,
+        106.254,
         98.718
       ],
       "output_tok": [
-        6978,
+        6442,
         5565
       ],
       "prompt_tok": [
-        6432,
+        7030,
         11961
       ],
       "requests": [
@@ -966,15 +966,15 @@
     {
       "case_id": "case_1589851",
       "wall_s": [
-        157.738,
+        154.564,
         102.583
       ],
       "output_tok": [
-        9420,
+        9070,
         5805
       ],
       "prompt_tok": [
-        6997,
+        8329,
         12615
       ],
       "requests": [
@@ -993,19 +993,19 @@
     {
       "case_id": "case_1661822",
       "wall_s": [
-        230.383,
+        120.268,
         114.435
       ],
       "output_tok": [
-        13578,
+        7271,
         6400
       ],
       "prompt_tok": [
-        13572,
+        7163,
         18845
       ],
       "requests": [
-        5,
+        3,
         4
       ],
       "passed": [
@@ -1020,15 +1020,15 @@
     {
       "case_id": "case_1716359",
       "wall_s": [
-        150.419,
+        98.738,
         202.497
       ],
       "output_tok": [
-        8998,
+        6055,
         11140
       ],
       "prompt_tok": [
-        7805,
+        6737,
         17443
       ],
       "requests": [

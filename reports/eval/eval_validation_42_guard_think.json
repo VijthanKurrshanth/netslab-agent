@@ -1,0 +1,59 @@
+{
+  "manifest": "manifests/validation_challenge20_seed42.json",
+  "split": "validation",
+  "seed": 42,
+  "mode": "guard",
+  "model": "qwen3:4b",
+  "attempted": 20,
+  "manifest_cases": 20,
+  "complete": 20,
+  "incomplete": 0,
+  "passed": 20,
+  "pass_rate_of_complete": 1.0,
+  "pass_rate_of_attempted": 1.0,
+  "failed_checks": {},
+  "cases_with_unresolved_ids": [],
+  "cases_with_tool_errors": [
+    "case_0128719",
+    "case_0138437",
+    "case_0258202",
+    "case_0424926",
+    "case_0484828",
+    "case_0526185",
+    "case_0622239",
+    "case_0627756",
+    "case_1588752",
+    "case_1589851",
+    "case_1661822",
+    "case_1716359"
+  ],
+  "stop_reasons": {
+    "model_answered": 20
+  },
+  "prompt_tokens": {
+    "total": 181717,
+    "mean": 9085.85,
+    "median": 7882.5
+  },
+  "output_tokens": {
+    "total": 180864,
+    "mean": 9043.2,
+    "median": 8840.0
+  },
+  "wall_seconds": {
+    "total": 3038.107,
+    "mean": 151.905,
+    "median": 147.767,
+    "min": 98.738,
+    "max": 259.684
+  },
+  "peak_rss_kb": {
+    "max": 459044,
+    "mean": 447532.6
+  },
+  "note": "Structural checks only. They do not establish factual support. Pass rates are not accuracy: the manifest carries IDs, not labels.",
+  "batch_id": "c5ed4faa",
+  "marker": "traces/eval/think/eval_batch_c5ed4faa.marker",
+  "rows_file": "reports/eval/eval_validation_42_guard_think.rows.jsonl",
+  "timestamp": "2026-12-17T10:38:22.288501+00:00"
+}
