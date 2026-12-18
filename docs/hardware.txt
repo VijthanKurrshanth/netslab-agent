@@ -1,0 +1,29 @@
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 2060, 6144 MiB, 620.85.02
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz
+CPU(s) scaling MHz:                      66%
+               total        used        free      shared  buff/cache   available
+Mem:              31           9          15           1           7          21
+Linux-7.3.8-201.nobara.fc44.x86_64-x86_64-with-glibc2.43
+ollama version is 0.40.22
+  Model
+    architecture        qwen3          
+    parameters          4.0B           
+    context length      262144         
+    embedding length    2560           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     true    
+        default    true    
+
+  Parameters
+    top_k             20                
+    top_p             0.95              
+    repeat_penalty    1                 
+    stop              "<|im_start|>"    

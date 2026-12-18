@@ -1,0 +1,38 @@
+{
+  "purpose": "request-level accounting of the prompt-token growth under think=False",
+  "baseline": {
+    "cases": 20,
+    "first_request_prompt_tokens": 846.0,
+    "first_request_output_tokens": 3918.85,
+    "first_request_content_chars": 405.9,
+    "first_request_thinking_chars": 16177.85,
+    "first_request_content_plus_thinking_chars": 16583.75,
+    "request2_prompt_increment": 922.2,
+    "per_turn_prompt_increment": 1194.477,
+    "requests_per_case": 4.0,
+    "thinking_present_any": true
+  },
+  "reduced": {
+    "cases": 20,
+    "first_request_prompt_tokens": 846.0,
+    "first_request_output_tokens": 3698.7,
+    "first_request_content_chars": 14365.15,
+    "first_request_thinking_chars": 0.0,
+    "first_request_content_plus_thinking_chars": 14365.15,
+    "request2_prompt_increment": 4629.75,
+    "per_turn_prompt_increment": 2067.975,
+    "requests_per_case": 3.75,
+    "thinking_present_any": false
+  },
+  "mechanism": {
+    "extra_first_request_content_chars": 13959.2,
+    "extra_request2_prompt_tokens": 3707.6,
+    "chars_per_token_source": "reduced run first request, content+thinking chars / output tokens",
+    "chars_per_token": 3.8838,
+    "predicted_increment_tokens": 3594.2,
+    "residual_tokens": 113.4,
+    "residual_pct_of_increment": 3.06,
+    "explained_pct": 96.94,
+    "statement": "reasoning moves from the separate thinking field into content, and content is re-sent in every later prompt"
+  }
+}

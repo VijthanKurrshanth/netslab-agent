@@ -1,0 +1,47 @@
+{
+  "purpose": "run-to-run variance floor from two identical baseline configurations",
+  "config": {
+    "cases": 20,
+    "seed": 42,
+    "mode": "guard",
+    "model": "qwen3:4b"
+  },
+  "sources": {
+    "original": {
+      "file": "reports/eval/eval_validation_42_guard.json",
+      "batch_id": "f277bd38"
+    },
+    "rerun": {
+      "file": "reports/eval/eval_validation_42_guard_think.json",
+      "batch_id": "c5ed4faa"
+    }
+  },
+  "metrics": {
+    "mean_wall_seconds": {
+      "original": 173.706,
+      "rerun": 151.905,
+      "abs_diff": -21.801,
+      "pct_diff": -12.55,
+      "floor_pct": 12.55
+    },
+    "mean_prompt_tokens": {
+      "original": 10050.85,
+      "rerun": 9085.85,
+      "abs_diff": -965.0,
+      "pct_diff": -9.6,
+      "floor_pct": 9.6
+    },
+    "mean_output_tokens": {
+      "original": 10413.4,
+      "rerun": 9043.2,
+      "abs_diff": -1370.2,
+      "pct_diff": -13.16,
+      "floor_pct": 13.16
+    },
+    "mean_peak_rss_kb": {
+      "original": null,
+      "rerun": 447532.6,
+      "note": "peak_rss_kb absent from the original baseline; memory is not variance-checkable"
+    }
+  }
+}
