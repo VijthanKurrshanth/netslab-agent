@@ -6,7 +6,7 @@ Status legend: **Done** = artefact exists and has been verified.
 **Partial** = artefact exists but a required element is missing.
 **Pending** = not yet produced.
 
-Tally: 44 requirements, 39 Done, 3 Partial, 2 Pending.
+Tally: 46 requirements, 42 Done, 3 Partial, 1 Pending.
 
 ## Part 1 — Intrusion detection model
 
