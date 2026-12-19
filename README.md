@@ -5,7 +5,7 @@ investigates one network traffic record at a time and returns an assessment in w
 every finding cites an evidence identifier that a tool actually returned.
 
 - Report: [`netslab_report.md`](netslab_report.md)
-- Demonstration video: [five-minute walkthrough](https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view)
+- Demonstration video: [walkthrough](https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view)
 - Requirements map: [`docs/requirements_map.md`](docs/requirements_map.md)
 - Submission package: [`SUBMISSION.md`](SUBMISSION.md)
 
@@ -59,6 +59,15 @@ passes 20 to 5. Only the prompt-token change clears its floor.
 ## Reproduce
 
     uv sync
+
+Detector training and scoring:
+
+    uv run python scripts/train_detector.py
+    mv reports/detector_scoring_validation.json reports/detector_scoring_validation.prev.json
+    uv run python scripts/score_detector.py
+
+Single investigation:
+
     uv run python scripts/rerun_investigation.py 42 guard case_0128719 validation traces/dev
     uv run python scripts/render_incident_report.py \
       --trace traces/dev/agent_step3_<run_id>.jsonl \
@@ -70,11 +79,26 @@ Batch evaluation:
       --manifest manifests/validation_challenge20_seed42.json \
       --split validation --seed 42 --mode guard
 
+Label scoring:
+
+    uv run python scripts/score_agent_labels.py \
+      --rows reports/eval/eval_validation_42_guard.rows.jsonl \
+      --labels data/processed/validation.parquet \
+      --trace-dir traces/eval \
+      --out reports/eval/agent_scoring_validation_42_guard.json
+
+`score_detector.py` refuses to overwrite an existing
+`reports/detector_scoring_validation.json`, hence the `mv` before it. Retraining
+rewrites `models/detector_rf.joblib`, and `Toolbox` derives `model_id` from that
+file's SHA-256, so the committed traces will no longer match a freshly trained
+artefact.
+
 ## Data
 
 The detector is trained on `Network_Dataset.csv` from the `netslab-5g-oran-idd`
 archive. The archive is not redistributed here; place it in `data/raw/` before
-running the preparation step.
+preparing the splits. `data/processed/preparation_metadata.json` records how the
+splits were produced; no committed script rebuilds them.
 
 ## Licence
 

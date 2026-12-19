@@ -72,7 +72,7 @@ Tally: 46 requirements, 42 Done, 3 Partial, 1 Pending.
 
 | Requirement | Where it is satisfied | Status |
 |---|---|---|
-| Video of no more than five minutes showing model and environment, event selection, tool execution with IDs and evidence, detector prediction, final assessment, validation and efficiency comparison | `README.md`, `SUBMISSION.md` | Done — video uploaded and linked from both files; the link in those files is the single source of truth for the recording |
+| Video of no more than five minutes showing model and environment, event selection, tool execution with IDs and evidence, detector prediction, final assessment, validation and efficiency comparison | `README.md`, `SUBMISSION.md` | Partial — video uploaded and linked from both files and covers every listed element; the recording runs 5:26 (326 s) against the 300 s limit, so the duration requirement is not met |
 
 ## Part 6 — Report and submission
 
@@ -81,5 +81,5 @@ Tally: 46 requirements, 42 Done, 3 Partial, 1 Pending.
 | Report of up to six pages: introduction, scientific background, methodology, results, discussion and conclusion | `netslab_report.md` | Done — approximately 3,746 words and 5.97 pages of body text, sections 1 to 10, with Appendices A–D |
 | Main report and links to implementation and video | `README.md`, `SUBMISSION.md` | Done — `SUBMISSION.md` carries the report, the live video link, the repository tag and the requirements map, and maps each part of the brief to a report section and its artefacts |
 | One complete sample incident report as file plus JSON/JSONL trace | `reports/demo_incident_report.md`, `traces/dev/agent_step3_dedda8969d67.jsonl` | Done — rendered from `case_0128719`; all nine required elements present, structural citation check `True`, every cited ID resolves |
-| Source code, dependency versions, model links and licences, configuration, dataset preparation instructions, knowledge-source list, commands for training, evaluation and rerunning | `scripts/`, `uv.lock`, `docs/qwen3-info.txt`, `knowledge/sources/`, `README.md`, `SUBMISSION.md` | Partial — `README.md` and `SUBMISSION.md` give sync, rerun, render and batch-evaluation commands; the detector-training and label-scoring invocations are not yet listed |
+| Source code, dependency versions, model links and licences, configuration, dataset preparation instructions, knowledge-source list, commands for training, evaluation and rerunning | `scripts/`, `uv.lock`, `docs/qwen3-info.txt`, `knowledge/sources/`, `README.md`, `SUBMISSION.md` | Done — `README.md` and `SUBMISSION.md` give sync, detector training, detector scoring, label scoring, rerun, render and batch-evaluation commands; dataset preparation is recorded in `data/processed/preparation_metadata.json` and the splits are not rebuilt by a committed script |
 | Baseline and improved-configuration results with raw logs | `reports/eval/efficiency_comparison.json`, `reports/eval/variance_floor.json`, both `.rows.jsonl` files | Done — paired per-case rows for both arms, the aggregate comparison, and the variance floor from two identical baseline batches |
