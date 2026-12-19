@@ -35,7 +35,7 @@ Only the prompt-token change clears its floor.
 
 ## Demonstration
 
-Five-minute walkthrough: VIDEO_URL
+Five-minute walkthrough: https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view
 
 ## Note on data
 

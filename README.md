@@ -5,7 +5,7 @@ investigates one network traffic record at a time and returns an assessment in w
 every finding cites an evidence identifier that a tool actually returned.
 
 - Report: [`netslab_report.md`](netslab_report.md)
-- Demonstration video: [five-minute walkthrough](VIDEO_URL)
+- Demonstration video: [five-minute walkthrough](https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view)
 - Requirements map: [`docs/requirements_map.md`](docs/requirements_map.md)
 - Submission package: [`SUBMISSION.md`](SUBMISSION.md)
 

@@ -6,7 +6,7 @@ Intrusion Investigation", UCD NetsLab. Submitted 20 December 2026.
 | Deliverable | Location |
 |---|---|
 | Report | [`netslab_report.md`](netslab_report.md) |
-| Demonstration video | VIDEO_URL |
+| Demonstration video | https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view |
 | Code and artefacts | this repository, tag `v1.0-submission` |
 | Requirements map | [`docs/requirements_map.md`](docs/requirements_map.md) |
 | Sample incident report | [`reports/demo_incident_report.md`](reports/demo_incident_report.md) |
@@ -20,7 +20,7 @@ Intrusion Investigation", UCD NetsLab. Submitted 20 December 2026.
 | 2 Agent | §3.2, §3.3 | `scripts/agent_step3.py`, `scripts/toolbox.py`, `docs/qwen3-info.txt` |
 | 3 Justifications | §3.4, §6, Appendices B and C | `scripts/checks.py`, `traces/`, `reports/eval/claim_audit_sheet.csv` |
 | 4 Quality and efficiency | §4, §6, §7, §8 | `reports/eval/`, `reports/eval/variance_floor.json` |
-| 5 Video | — | VIDEO_URL |
+| 5 Video | — | https://drive.google.com/file/d/1gmK67hURerJKZjHg8ZJHTLE6l6qXh9rX/view |
 | 6 Report and submission | `netslab_report.md` | this file, `README.md` |
 
 ## Reproducing the reported numbers
