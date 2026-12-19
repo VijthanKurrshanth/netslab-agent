@@ -1,9 +1,23 @@
-.venv/
-data/
+# Model artefacts: large, regenerable from data/raw
 models/
-__pycache__/
-*.pyc
-traces/
-agent_*.jsonl
-investigation_*.jsonl
 
+# Traces: bulk output. Cited traces are force-added, see below.
+traces/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environment
+.env
+
+# OS and editor
+.DS_Store
+*.swp
+
+# Data: source archive is not redistributed; splits are regenerable
+data/
